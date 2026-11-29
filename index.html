@@ -1989,8 +1989,6 @@ function renderProgramList(keep) {
   setTabState('program');
   document.getElementById('bottomBar').style.display = 'none';
   const nextDay = getNextMainDay();
-  const lvl = getLevel();
-  const pct = lvl.next ? Math.min(100, Math.round(lvl.sessions / lvl.next * 100)) : 100;
   const cards = getMainCards();
   const styleRadio = (v, label) => `<label class="seg-opt"><input type="radio" name="style" value="${v}" ${getStyle() === v ? 'checked' : ''} onchange="setStyle('${v}')"><span>${label}</span></label>`;
   const slide = ([pid, badge], i) => {
@@ -2020,16 +2018,6 @@ function renderProgramList(keep) {
     ? `<div class="resume-card rise"><div class="t"><b>${esc(progLabel(liveSession.pid))} の途中</b>${liveDone(liveSession)}種目完了・まだ記録していません</div><button onclick="openProgram('${liveSession.pid}')">続きから</button></div>` : '';
   mount(`
     ${resume}
-    <div class="level-card rise">
-      <div class="level-top">
-        <div class="card-badge" style="margin:0">${lvl.name.slice(0,1)}</div>
-        <span class="level-name">${lvl.name}</span>
-        <span class="level-count">${lvl.sessions}回${lvl.next ? ' ・ 次まで' + (lvl.next - lvl.sessions) + '回' : ''}</span>
-      </div>
-      <div class="level-bar-bg"><div class="level-bar" style="width:${pct}%"></div></div>
-      <div class="level-desc" style="font-size:11px;margin-top:8px">${lvl.desc}</div>
-    </div>
-
     <div class="section-label">メインルーティン</div>
     <div class="seg" role="radiogroup" aria-label="トレーニングスタイル" style="margin-bottom:12px">
       ${styleRadio('full', '全身 A⇄B')}${styleRadio('pp', '上半身 押⇄引')}${styleRadio('split', '分割 A→B→C')}
@@ -2044,9 +2032,6 @@ function renderProgramList(keep) {
 
     <div class="section-label">部位別プログラム</div>
     <div class="carousel mini-carousel">${PART_PROGRAMS.map((pid, i) => mini(pid, i)).join('')}</div>
-
-    <div class="section-label">レベル別プログラム</div>
-    <div class="carousel mini-carousel">${LEVEL_PROGRAMS.map((pid, i) => mini(pid, i, PROGRAMS[pid].lvl === lvl.id ? ' rec' : '')).join('')}</div>
   `, keep === true);
   requestAnimationFrame(() => carouselGo('mainCar', todayIdx, false));
 }
