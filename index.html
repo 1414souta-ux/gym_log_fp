@@ -276,6 +276,40 @@
     .stat-value { font-size: 20px; font-weight: 800; color: var(--accent); }
     .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
 
+    /* ── 上部の統計3枠（今月の日数 / 切替カルーセル / 種目PR） ── */
+    .stats-grid .stat-card { padding: 14px 6px 18px; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; }
+    .stats-grid .stat-car { padding: 0; overflow: hidden; display: block; }
+    .stat-value small { font-size: 10px; font-weight: 800; margin-left: 1px; color: var(--text-muted); }
+    .stat-sub { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-top: 3px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-sub b { font-weight: 800; }
+    .stat-sub .up { color: var(--green); }
+    .stat-sub .warn { color: var(--yellow); }
+    .stat-label { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mdots { display: flex; gap: 1px; width: 100%; margin-top: 7px; }
+    .mdots i { flex: 1; height: 6px; border-radius: 1.5px; background: var(--border); }
+    .mdots i.on { background: var(--accent); }
+    .mdots i.today { box-shadow: 0 0 0 1px var(--accent); }
+    .car { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .car::-webkit-scrollbar { display: none; }
+    .car-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 14px 6px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .car-slide .stat-value { font-size: 17px; white-space: nowrap; }
+    .car-dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+    .car-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--border); transition: background .2s, transform .2s; }
+    .car-dots i.on { background: var(--accent); transform: scale(1.25); }
+    .pr-card { cursor: pointer; }
+    .pr-card .stat-label { color: var(--accent); font-weight: 700; }
+    .pr-card .pr-sel { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; border: 0; }
+    .pr-caret { display: inline-block; width: 0; height: 0; margin-left: 3px; vertical-align: 1px; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 4px solid currentColor; }
+
+    /* ── 種目の並べ替え（番号のつまみをドラッグ） ── */
+    .ord-handle { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 14px 6px; margin: -14px -4px -14px -8px; flex-shrink: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .ord-bars { width: 14px; height: 7px; border-top: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); opacity: .7; box-sizing: border-box; }
+    #exerciseList.ord-active .exercise-detail { display: none; }
+    #exerciseList.ord-active .swipe-row { transition: transform .18s var(--ease-out); }
+    #exerciseList.ord-active .swipe-row.ord-lift { transition: none; position: relative; z-index: 20; }
+    #exerciseList.ord-active .swipe-row.ord-lift .exercise-card { box-shadow: 0 12px 28px rgba(60, 30, 100, .22); transform: scale(1.02); border-color: var(--accent); }
+    body.ord-dragging { overscroll-behavior: contain; }
+
     /* calendar */
     .calendar-card {
       background: var(--surface); border: 2px solid var(--border);
@@ -2462,8 +2496,6 @@ function renderExerciseCard([exId, defSets, defReps, defW, custom, origId], i) {
         </div></div>
       </div>
       <div class="ex-ctrl-row">
-        <button class="ex-ctrl-btn" onclick="moveEx('${exId}',-1)">↑上へ</button>
-        <button class="ex-ctrl-btn" onclick="moveEx('${exId}',1)">↓下へ</button>
         <button class="ex-ctrl-btn" onclick="openPicker('replace','${exId}')">⇄入替</button>
         <button class="ex-ctrl-btn danger" onclick="dropEx('${exId}')">✕外す</button>
       </div>
@@ -2475,7 +2507,7 @@ function renderExerciseCard([exId, defSets, defReps, defW, custom, origId], i) {
     <div class="swipe-bg"><button class="swipe-del" onclick="event.stopPropagation();commitRow(this.closest('.swipe-row'))">外す</button></div>
     <div class="exercise-card swipe-fg${isDone?' done':''}${isExpanded?' expanded':''}${justDone===key?' just-done':''}" id="card-${key}">
       <div class="exercise-header" data-swipe-handle role="button" tabindex="0" aria-expanded="${isExpanded}" onclick="toggleCard('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard('${key}')}">
-        <div class="order-badge">${i+1}</div>
+        <div class="ord-handle" role="img" aria-label="ドラッグで並べ替え" onpointerdown="ordStart(event)" onclick="event.stopPropagation()"><div class="order-badge">${i+1}</div><span class="ord-bars"></span></div>
         <div class="exercise-check"><span class="check-icon">✓</span></div>
         <div class="exercise-info">
           <div class="exercise-name">${ex.name}</div>
@@ -2786,6 +2818,81 @@ function moveEx(id, dir) {
   if (i < 0 || j < 0 || j >= sessionExList.length) return;
   const t = sessionExList[i]; sessionExList[i] = sessionExList[j]; sessionExList[j] = t;
   saveOrder(); renderExerciseList();
+}
+// ── 種目の並べ替え：番号のつまみを押したままドラッグ ──
+let ordDrag = null;
+function ordStart(ev) {
+  if (ordDrag || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  const handle = ev.currentTarget, row = handle.closest('.swipe-row'), list = document.getElementById('exerciseList');
+  if (!row || !list) return;
+  ev.preventDefault(); ev.stopPropagation();
+  if (typeof closeOpenRow === 'function') closeOpenRow();
+  const rows = [...list.children].filter(el => el.classList.contains('swipe-row'));
+  const from = rows.indexOf(row); if (from < 0 || rows.length < 2) return;
+  rows.forEach(r => { r.classList.remove('rise'); r.style.animation = 'none'; });
+  list.classList.add('ord-active'); document.body.classList.add('ord-dragging');   // 開いているカードはたたんで高さをそろえる
+  const rects = rows.map(r => r.getBoundingClientRect());
+  const gap = rects.length > 1 ? Math.max(0, rects[1].top - rects[0].bottom) : 10;
+  row.classList.add('ord-lift');
+  try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
+  ordDrag = { handle, row, rows, from, to: from, rects, gap, y: ev.clientY, y0: ev.clientY, sy0: window.scrollY, pid: ev.pointerId, raf: 0 };
+  if (navigator.vibrate) navigator.vibrate(10);
+  handle.addEventListener('pointermove', ordMove);
+  handle.addEventListener('pointerup', ordEnd);
+  handle.addEventListener('pointercancel', ordEnd);
+  ordLayout();
+  ordDrag.raf = requestAnimationFrame(ordTick);
+}
+function ordMove(ev) { if (ordDrag && ev.pointerId === ordDrag.pid) { ordDrag.y = ev.clientY; ordLayout(); } }
+function ordLayout() {
+  const d = ordDrag; if (!d) return;
+  const dy = (d.y - d.y0) + (window.scrollY - d.sy0);
+  const rf = d.rects[d.from], center = rf.top + rf.height / 2 + dy;
+  let to = d.from;
+  d.rects.forEach((r, i) => {
+    const c = r.top + r.height / 2;
+    if (i < d.from && center < c) to = Math.min(to, i);
+    if (i > d.from && center > c) to = Math.max(to, i);
+  });
+  if (to !== d.to) { d.to = to; if (navigator.vibrate) navigator.vibrate(6); }
+  const size = rf.height + d.gap;
+  d.rows.forEach((r, i) => {
+    if (i === d.from) { r.style.transform = `translateY(${dy}px)`; return; }
+    let sh = 0;
+    if (d.from < d.to && i > d.from && i <= d.to) sh = -size;
+    if (d.from > d.to && i >= d.to && i < d.from) sh = size;
+    r.style.transform = sh ? `translateY(${sh}px)` : '';
+  });
+}
+function ordTick() {          // 画面の端に近づいたら自動スクロール
+  const d = ordDrag; if (!d) return;
+  const vh = window.innerHeight, edge = 90;
+  let v = 0;
+  if (d.y < edge) v = -Math.ceil((edge - d.y) / 8);
+  else if (d.y > vh - edge) v = Math.ceil((d.y - (vh - edge)) / 8);
+  if (v) { window.scrollBy(0, v); ordLayout(); }
+  d.raf = requestAnimationFrame(ordTick);
+}
+function ordEnd(ev) {
+  const d = ordDrag; if (!d || (ev && ev.pointerId !== d.pid)) return;
+  cancelAnimationFrame(d.raf);
+  d.handle.removeEventListener('pointermove', ordMove);
+  d.handle.removeEventListener('pointerup', ordEnd);
+  d.handle.removeEventListener('pointercancel', ordEnd);
+  try { d.handle.releasePointerCapture(d.pid); } catch (e) {}
+  ordDrag = null;
+  suppressClickUntil = Date.now() + 350;
+  document.body.classList.remove('ord-dragging');
+  const list = document.getElementById('exerciseList');
+  const cancelled = ev && ev.type === 'pointercancel';
+  if (!cancelled && d.to !== d.from) {
+    const [it] = sessionExList.splice(d.from, 1);
+    sessionExList.splice(d.to, 0, it);
+    saveOrder();
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+  if (list) list.classList.remove('ord-active');
+  renderExerciseList();
 }
 function resetProgram() {
   confirmModal('初期の構成に戻しますか？', 'このプログラムの追加・削除・並び順をおすすめ構成に戻します。これまでの記録は消えません。', '戻す', () => {
@@ -3271,23 +3378,162 @@ function histOptions(h) {
   h.forEach(r => { if (!seen.includes(r.programId)) seen.push(r.programId); });
   return [['all', 'すべて']].concat(seen.map(pid => [pid, pid === LEG_DAY && legsSeparate() ? '脚' : (PROGRAMS[pid]?.label === '部位別' || PROGRAMS[pid]?.label === 'レベル別' ? PROGRAMS[pid].name : (PROGRAMS[pid]?.label || pid))]));
 }
+// ═══════════════════════════════════════════════
+// 分析タブ上部の3枠
+//   ① 今月の通い日数  ② 3秒ごとに切り替わるカルーセル  ③ 種目PR（選択式）
+// ═══════════════════════════════════════════════
+const PR_GYM_OK = r => true;  // 重量は店舗ごとにマシンが違うので、いまの店舗の記録だけで比べる
+const MAIN_GRPS = ['胸', '背中', '肩', '腕', '脚'];
+function ymOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function prEligible(exId) { const f = incOf(exId); return !!EX_DB[exId] && f !== 'none' && f !== 'assist'; }
+function prSeries(h) {
+  const m = {};
+  h.filter(PR_GYM_OK).forEach(r => (r.exercises || []).forEach(e => {
+    if (!e.exId || !prEligible(e.exId) || !Array.isArray(e.weights)) return;
+    const ws = e.weights.filter(w => w > 0); if (!ws.length) return;
+    (m[e.exId] = m[e.exId] || []).push({ date: r.date, best: Math.max(...ws) });
+  }));
+  Object.values(m).forEach(a => a.sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
+  return m;
+}
+function prPick(series) {
+  const ids = Object.keys(series);
+  if (!ids.length) return null;
+  let sel = null; try { sel = localStorage.getItem('gymlog_pr_ex'); } catch (e) {}
+  if (sel && series[sel]) return sel;
+  if (series.bench_press) return 'bench_press';
+  return ids.sort((a, b) => series[b].length - series[a].length)[0];
+}
+function prInner(series) {
+  const ids = Object.keys(series).sort((a, b) => series[b][series[b].length - 1].date.localeCompare(series[a][series[a].length - 1].date));
+  if (!ids.length) {
+    return `<div class="stat-value">—</div><div class="stat-label">種目ベスト</div><div class="stat-sub">記録がたまると表示</div>`;
+  }
+  const sel = prPick(series), a = series[sel];
+  const cur = Math.max(...a.map(x => x.best));
+  const d30 = new Date(); d30.setDate(d30.getDate() - 30);
+  const old = a.filter(x => x.date <= dkey(d30));
+  const ref = old.length ? Math.max(...old.map(x => x.best)) : a[0].best;
+  const diff = r2(cur - ref);
+  const basis = old.length ? '30日前比' : '初回比';
+  const sub = diff > 0 ? `<span class="up"><b>+${fmtW(diff)}kg</b></span> ${basis}`
+    : a.length < 2 ? '初回の記録' : `<b>±0kg</b> ${basis}`;
+  return `<div class="stat-value">${fmtW(cur)}<small>kg</small></div>
+    <div class="stat-label">${esc(EX_DB[sel].name)}<span class="pr-caret"></span></div>
+    <div class="stat-sub">${sub}</div>
+    <select class="pr-sel" aria-label="ベストを表示する種目" onchange="setPrEx(this.value)">
+      ${ids.map(id => `<option value="${id}"${id === sel ? ' selected' : ''}>${esc(EX_DB[id].name)}</option>`).join('')}
+    </select>`;
+}
+function setPrEx(id) {
+  try { localStorage.setItem('gymlog_pr_ex', id); } catch (e) {}
+  const box = document.getElementById('prCard');
+  if (box) box.innerHTML = prInner(prSeries(getHistory()));
+}
+function monthGrpSets(h, ym) {
+  const cnt = {};
+  h.filter(r => r.date.slice(0, 7) === ym).forEach(r => (r.exercises || []).forEach(ex => {
+    const t = ex.exId ? targetsOf(ex.exId) : null; if (!t || !t.length) return;
+    const n = Array.isArray(ex.weights) ? ex.weights.length : (ex.sets || 0);
+    t.forEach((k, i) => {
+      const g = TARGETS[k] && TARGETS[k].grp; if (!g) return;
+      cnt[g] = (cnt[g] || 0) + (i === 0 ? n : n * 0.5);
+    });
+  }));
+  return cnt;
+}
+function prMonthStats(series, ym) {
+  const start = ym + '-01';
+  let n = 0, latest = null;
+  Object.entries(series).forEach(([id, a]) => {
+    const prior = a.filter(x => x.date < start); if (!prior.length) return;
+    const pb = Math.max(...prior.map(x => x.best));
+    const mon = a.filter(x => x.date >= start);
+    const hit = mon.find(x => x.best > pb + 0.01); if (!hit) return;
+    n++;
+    if (!latest || hit.date > latest.date) latest = { id, date: hit.date, diff: r2(Math.max(...mon.map(x => x.best)) - pb) };
+  });
+  return { n, latest };
+}
+function renderTopStats(h) {
+  const now = new Date(), ym = ymOf(now);
+  const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const days = new Set(h.filter(r => r.date.slice(0, 7) === ym).map(r => r.date));
+  const prevDays = new Set(h.filter(r => r.date.slice(0, 7) === ymOf(pm)).map(r => r.date));
+  const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const ticks = Array.from({ length: dim }, (_, i) => {
+    const k = ym + '-' + String(i + 1).padStart(2, '0');
+    return `<i class="${days.has(k) ? 'on' : ''}${i + 1 === now.getDate() ? ' today' : ''}"></i>`;
+  }).join('');
+  const card1 = `<div class="stat-card">
+      <div class="stat-value">${days.size}<small>日</small></div>
+      <div class="stat-label">${now.getMonth() + 1}月の通い日数</div>
+      <div class="mdots" aria-hidden="true">${ticks}</div>
+      <div class="stat-sub">先月 ${prevDays.size}日</div>
+    </div>`;
+
+  // カルーセル
+  const series = prSeries(h);
+  const fmt = v => String(Math.round(v * 2) / 2);
+  const cnt = monthGrpSets(h, ym);
+  const vals = MAIN_GRPS.map(g => [g, cnt[g] || 0]);
+  const best = vals.reduce((a, b) => b[1] > a[1] ? b : a, vals[0]);
+  const weak = vals.reduce((a, b) => b[1] < a[1] ? b : a, vals[0]);
+  const s1 = best[1] > 0
+    ? `<div class="stat-value">${best[0]} ${fmt(best[1])}<small>セット</small></div><div class="stat-label">今月のベスト部位</div>
+       <div class="stat-sub">${weak[1] < best[1] ? `手薄 <span class="warn"><b>${weak[0]} ${fmt(weak[1])}</b></span>` : 'バランス◎'}</div>`
+    : `<div class="stat-value">—</div><div class="stat-label">今月のベスト部位</div><div class="stat-sub">今月はまだ記録なし</div>`;
+  const dates = h.map(r => r.date).sort();
+  let s2;
+  if (dates.length) {
+    const lastK = dates[dates.length - 1];
+    const lastRec = h.filter(r => r.date === lastK).pop();
+    const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const d = Math.max(0, Math.round((t0 - new Date(+lastK.slice(0, 4), +lastK.slice(5, 7) - 1, +lastK.slice(8))) / 86400000));
+    s2 = `<div class="stat-value">${d === 0 ? '今日' : d + '<small>日前</small>'}</div><div class="stat-label">前回のジムから</div>
+       <div class="stat-sub">${d === 0 ? '今日はトレ済み' : (lastRec && lastRec.label ? '前回 ' + esc(lastRec.label) : '&nbsp;')}</div>`;
+  } else {
+    s2 = `<div class="stat-value">—</div><div class="stat-label">前回のジムから</div><div class="stat-sub">記録なし</div>`;
+  }
+  const ps = prMonthStats(series, ym);
+  const s3 = `<div class="stat-value">${ps.n}<small>種目</small></div><div class="stat-label">今月のPR更新</div>
+     <div class="stat-sub">${ps.latest ? `${esc(EX_DB[ps.latest.id].name)} <span class="up"><b>+${fmtW(ps.latest.diff)}kg</b></span>` : '次の更新を狙おう'}</div>`;
+  const slides = [s1, s2, s3];
+  const car = `<div class="stat-card stat-car" aria-roledescription="carousel">
+      <div class="car" id="statCar">${slides.map(s => `<div class="car-slide">${s}</div>`).join('')}</div>
+      <div class="car-dots" id="statCarDots" aria-hidden="true">${slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+    </div>`;
+
+  return `<div class="stats-grid rise">
+      ${card1}
+      ${car}
+      <div class="stat-card pr-card" id="prCard">${prInner(series)}</div>
+    </div>`;
+}
+let carTimer = null, carHold = 0;
+function initStatCar() {
+  clearInterval(carTimer);
+  const el = document.getElementById('statCar'); if (!el) return;
+  const dots = [...document.querySelectorAll('#statCarDots i')];
+  const idx = () => Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+  const upd = () => { const k = idx(); dots.forEach((d, i) => d.classList.toggle('on', i === k)); };
+  const hold = () => { carHold = Date.now() + 4000; };
+  el.addEventListener('scroll', upd, { passive: true });
+  ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'wheel'].forEach(t => el.addEventListener(t, hold, { passive: true }));
+  if (REDUCED) return;
+  carTimer = setInterval(() => {
+    if (!document.body.contains(el)) { clearInterval(carTimer); return; }
+    if (document.hidden || Date.now() < carHold) return;
+    const n = el.children.length, next = (idx() + 1) % n;
+    el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' });
+  }, 3000);
+}
+
 function renderAnalysis(keep) {
   setTabState('analysis');
   const h = getHistory();
-  // 統計
-  const now = new Date();
-  const weekStart = new Date(now); weekStart.setDate(now.getDate() - ((now.getDay()+6)%7)); weekStart.setHours(0,0,0,0);
-  const thisWeek = h.filter(r => new Date(r.date) >= weekStart);
-  const weekVolume = thisWeek.reduce((sum, r) =>
-    sum + r.exercises.reduce((s2, ex) =>
-      s2 + ex.weights.reduce((s3, w, i) => s3 + w * (Array.isArray(ex.reps) ? (ex.reps[i]||0) : ex.reps), 0), 0), 0);
-
   let html = `
-    <div class="stats-grid rise">
-      <div class="stat-card"><div class="stat-value">${h.length}</div><div class="stat-label">累計回数</div></div>
-      <div class="stat-card"><div class="stat-value">${thisWeek.length}</div><div class="stat-label">今週の回数</div></div>
-      <div class="stat-card"><div class="stat-value">${weekVolume >= 1000 ? (weekVolume/1000).toFixed(1)+'t' : weekVolume+'kg'}</div><div class="stat-label">今週の総重量</div></div>
-    </div>
+    ${renderTopStats(h)}
 
     ${acc('部位ごとのセット数', '週間', `<div id="wkBox">${renderWeeklySets(h)}</div>`, true)}
     ${acc('カレンダー', `<span id="calSub">${calYear}年${calMonth+1}月</span>`, `<div id="calBox">${renderCalendar(h)}</div>`, true)}
@@ -3306,6 +3552,7 @@ function renderAnalysis(keep) {
     </button>
   `;
   mount(html, keep === true);
+  initStatCar();
 }
 
 let weekOffset = 0;
@@ -3631,7 +3878,7 @@ document.addEventListener('touchstart', e => {
     if (kind === 'back' && currentView === 'program') return;
     gest = { kind, x, y, t0: now }; return;
   }
-  if (row && !row.classList.contains('leaving') && !e.target.closest('input,select,textarea,.alt-list,.swipe-del')) {
+  if (row && !row.classList.contains('leaving') && !e.target.closest('input,select,textarea,.alt-list,.swipe-del,.ord-handle')) {
     const handle = row.querySelector('[data-swipe-handle]');
     if (handle && !handle.contains(e.target)) return;
     const fg = row.querySelector('.swipe-fg');
