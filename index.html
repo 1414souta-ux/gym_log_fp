@@ -4,32 +4,35 @@
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#EEEAE2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="GYM LOG">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <title>GYM LOG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f3f9;
+      --bg: #EEEAE2;
       --surface: #ffffff;
-      --surface2: #f0ecf7;
-      --border: #e2dbee;
-      --accent: #6b3fa0;
-      --accent-deep: #3e3157;
-      --accent-dim: #ece4f7;
-      --green: #23a77b;
-      --green-dim: #e3f5ee;
-      --orange: #f0a83c;
-      --text: #251d38;
-      --text-dim: #655b7d;
-      --text-muted: #9d94b2;
-      --danger: #d9465f;
-      --yellow: #e89b25;
-      --header-bg: #ffffff;
-      --header-text: #3e3157;
+      --surface2: #F6F3EE;
+      --border: #DCD6CB;
+      --accent: #1478D4;
+      --accent-deep: #172644;
+      --accent-dim: #E3EEF9;
+      --green: #1478D4;
+      --green-dim: #E3EEF9;
+      --orange: #F2C500;
+      --text: #191B20;
+      --text-dim: #5E5A52;
+      --text-muted: #9C968B;
+      --danger: #C2412D;
+      --yellow: #B98A00;
+      --header-bg: #EEEAE2;
+      --header-text: #172644;
       --ease-out: cubic-bezier(.2,.8,.2,1);
       --ease-spring: cubic-bezier(.34,1.56,.64,1);
     }
@@ -68,10 +71,10 @@
       color: var(--text-muted); margin: 18px 4px 10px;
     }
     .program-hero {
-      background: linear-gradient(135deg, #f0dfbd, #fffcf5);
+      background: linear-gradient(135deg, #FFFFFF, #FFFFFF);
       border: 2px solid var(--accent); border-radius: 22px;
       padding: 18px; margin-bottom: 8px; cursor: pointer;
-      box-shadow: 0 3px 0 var(--border);
+      box-shadow: none;
     }
     .program-hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .day-badge {
@@ -94,7 +97,7 @@
     .program-card {
       background: var(--surface); border: 2px solid var(--border);
       border-radius: 18px; padding: 14px; cursor: pointer;
-      box-shadow: 0 2px 0 var(--border);
+      box-shadow: none;
     }
     .program-card-icon { font-size: 22px; margin-bottom: 6px; }
     .card-badge {
@@ -162,7 +165,7 @@
       background: var(--surface); border: 2px solid var(--border);
       border-radius: 18px; margin-bottom: 10px; overflow: hidden;
     }
-    .exercise-card.done { border-color: var(--green); background: #f2f9f5; opacity: 0.85; }
+    .exercise-card.done { border-color: var(--green); background: #F3F8FD; opacity: 0.85; }
     .exercise-header { display: flex; align-items: center; padding: 14px 14px; gap: 10px; cursor: pointer; }
     .order-badge {
       width: 22px; height: 22px; border-radius: 50%;
@@ -246,7 +249,7 @@
     .btn-done {
       width: 100%; padding: 13px; background: var(--accent); color: #fff;
       border: none; border-radius: 20px; font-size: 14px; font-weight: 800;
-      cursor: pointer; letter-spacing: 0.03em; box-shadow: 0 3px 0 #7a5c39;
+      cursor: pointer; letter-spacing: 0.03em; box-shadow: none;
     }
     .btn-undone {
       width: 100%; padding: 10px; background: var(--surface2); color: var(--danger);
@@ -262,9 +265,9 @@
       display: none;
     }
     .btn-finish {
-      width: 100%; padding: 17px; background: var(--green); color: #21402f;
+      width: 100%; padding: 17px; background: var(--green); color: #FFFFFF;
       border: none; border-radius: 24px; font-size: 15px; font-weight: 800;
-      cursor: pointer; letter-spacing: 0.03em; box-shadow: 0 3px 0 #5fa284;
+      cursor: pointer; letter-spacing: 0.03em; box-shadow: none;
     }
     .btn-finish:disabled { background: var(--surface2); color: var(--text-muted); box-shadow: none; }
 
@@ -308,7 +311,7 @@
     #exerciseList.ord-active .exercise-detail { display: none; }
     #exerciseList.ord-active .swipe-row { transition: transform .18s var(--ease-out); }
     #exerciseList.ord-active .swipe-row.ord-lift { transition: none; position: relative; z-index: 20; }
-    #exerciseList.ord-active .swipe-row.ord-lift .exercise-card { box-shadow: 0 12px 28px rgba(60, 30, 100, .22); transform: scale(1.02); border-color: var(--accent); }
+    #exerciseList.ord-active .swipe-row.ord-lift .exercise-card { box-shadow: 0 12px 28px rgba(23,38,68, .22); transform: scale(1.02); border-color: var(--accent); }
     body.ord-dragging { overscroll-behavior: contain; }
 
     /* calendar */
@@ -336,12 +339,12 @@
     .cal-dot {
       width: 6px; height: 6px; border-radius: 50%; margin-top: 2px;
     }
-    .dot-a { background: #9257a8; }
-    .dot-fa { background: #2f8f8a; }
-    .dot-fb { background: #b5536b; }
-    .dot-b { background: #3f8e63; }
-    .dot-c { background: #b8722c; }
-    .dot-p { background: #3d84a8; }
+    .dot-a { background: #1478D4; }
+    .dot-fa { background: #5DA2E3; }
+    .dot-fb { background: #9C968B; }
+    .dot-b { background: #5DA2E3; }
+    .dot-c { background: #E0B000; }
+    .dot-p { background: #172644; }
 
     /* recovery */
     .recovery-card {
@@ -366,12 +369,12 @@
     .history-session-header { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
     .history-session-date { font-size: 13px; font-weight: 700; }
     .history-session-day { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.08em; }
-    .day-a { background: #f0e0f4; color: #9257a8; }
-    .day-fa { background: #d7efed; color: #2f8f8a; }
-    .day-fb { background: #f6dfe4; color: #b5536b; }
-    .day-b { background: #dcf0e5; color: #3f8e63; }
-    .day-c { background: #fbe6d0; color: #b8722c; }
-    .day-p { background: #dcecf4; color: #3d84a8; }
+    .day-a { background: #E3EEF9; color: #1478D4; }
+    .day-fa { background: #EAF3FB; color: #5DA2E3; }
+    .day-fb { background: #EFEBE4; color: #9C968B; }
+    .day-b { background: #EAF3FB; color: #5DA2E3; }
+    .day-c { background: #FBF1C8; color: #E0B000; }
+    .day-p { background: #E1E6EE; color: #172644; }
     .history-session-body { display: none; padding: 0 16px 14px; border-top: 1px solid var(--border); }
     .history-session.open .history-session-body { display: block; }
     .history-exercise-row {
@@ -387,7 +390,7 @@
     .toast {
       position: fixed; bottom: 100px; left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #3f4f45; border: none; color: #fff;
+      background: #172644; border: none; color: #fff;
       padding: 11px 22px; border-radius: 22px; font-size: 13px; font-weight: 700;
       opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 200;
       box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -399,9 +402,9 @@
 
     /* level & recommend */
     .level-card {
-      background: linear-gradient(135deg,#f0dfbd,#fffcf5);
+      background: linear-gradient(135deg,#FFFFFF,#FFFFFF);
       border: 2px solid var(--accent); border-radius: 20px;
-      padding: 14px 16px; margin-bottom: 6px; box-shadow: 0 3px 0 var(--border);
+      padding: 14px 16px; margin-bottom: 6px; box-shadow: none;
     }
     .level-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .level-name { font-size: 15px; font-weight: 800; flex: 1; }
@@ -545,7 +548,7 @@
     .tab-track { position: relative; display: flex; width: 100%; background: var(--surface2); border-radius: 14px; padding: 4px; }
     .tab-pill {
       position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
-      background: var(--accent); border-radius: 11px; box-shadow: 0 2px 8px rgba(107,63,160,.3);
+      background: var(--accent); border-radius: 11px; box-shadow: 0 2px 8px rgba(20,120,212,.3);
       transition: transform .35s var(--ease-out), opacity .2s;
     }
     .tab-track[data-active="analysis"] .tab-pill { transform: translateX(100%); }
@@ -559,7 +562,7 @@
     @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
     @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
-    @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(35,167,123,.45); } 100% { box-shadow: 0 0 0 14px rgba(35,167,123,0); } }
+    @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(20,120,212,.45); } 100% { box-shadow: 0 0 0 14px rgba(20,120,212,0); } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
     @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
@@ -583,24 +586,24 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       min-height: 46px; padding: 0 20px; border: none; border-radius: 14px; cursor: pointer;
       background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .03em;
-      box-shadow: 0 4px 12px rgba(107,63,160,.28);
+      box-shadow: 0 4px 12px rgba(20,120,212,.28);
     }
     .btn-ghost {
       display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px;
       border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); color: var(--accent-deep);
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .btn-done { border-radius: 14px; box-shadow: 0 4px 12px rgba(107,63,160,.25); min-height: 48px; }
+    .btn-done { border-radius: 14px; box-shadow: 0 4px 12px rgba(20,120,212,.25); min-height: 48px; }
     .btn-undone { border-radius: 14px; border-width: 1.5px; }
-    .btn-finish { border-radius: 16px; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(107,63,160,.35); min-height: 54px; }
-    .btn-finish.all-done { background: var(--green); box-shadow: 0 6px 18px rgba(35,167,123,.35); animation: nudge .6s var(--ease-out) 2; }
+    .btn-finish { border-radius: 16px; background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(20,120,212,.35); min-height: 54px; }
+    .btn-finish.all-done { background: var(--green); box-shadow: 0 6px 18px rgba(20,120,212,.35); animation: nudge .6s var(--ease-out) 2; }
     .btn-finish:disabled { box-shadow: none; }
     .bottom-bar { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 
     /* カード共通 */
     .program-card, .phase-card, .exercise-card, .stat-card, .calendar-card, .recovery-card, .ed-day, .timer-bar, .history-session, .level-card {
       border: 1px solid var(--border); border-radius: 18px; background: var(--surface);
-      box-shadow: 0 1px 2px rgba(37,29,56,.04);
+      box-shadow: 0 1px 2px rgba(23,38,68,.04);
     }
     .section-label { color: var(--text-dim); font-size: 12px; letter-spacing: .06em; margin: 22px 4px 10px; }
     .card-badge { background: var(--accent-dim); color: var(--accent); font-weight: 900; }
@@ -622,7 +625,7 @@
       display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 11px;
       font-size: 13px; font-weight: 700; color: var(--text-dim); transition: background-color .25s, color .25s, box-shadow .25s;
     }
-    .seg-opt input:checked + span { background: var(--surface); color: var(--accent); box-shadow: 0 2px 6px rgba(37,29,56,.1); }
+    .seg-opt input:checked + span { background: var(--surface); color: var(--accent); box-shadow: 0 2px 6px rgba(23,38,68,.1); }
     .seg-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
 
     /* プルダウン */
@@ -666,9 +669,9 @@
     .slide {
       flex: 0 0 84%; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--border);
       border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative;
-      box-shadow: 0 2px 10px rgba(37,29,56,.06); transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s;
+      box-shadow: 0 2px 10px rgba(23,38,68,.06); transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s;
     }
-    .slide.today { border: 2px solid var(--accent); box-shadow: 0 8px 22px rgba(107,63,160,.18); }
+    .slide.today { border: 2px solid var(--accent); box-shadow: 0 8px 22px rgba(20,120,212,.18); }
     .slide-top { display: flex; align-items: center; gap: 8px; }
     .slide-label { font-size: 12px; font-weight: 800; color: var(--text-dim); letter-spacing: .04em; flex: 1; }
     .today-pill { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
@@ -725,7 +728,7 @@
     .order-badge { background: var(--accent-dim); color: var(--accent); border: none; border-radius: 8px; }
     .exercise-card .chev { margin-left: 2px; }
     .exercise-card.expanded .exercise-header .chev { transform: rotate(180deg); background: var(--accent-dim); }
-    .exercise-card.expanded { border-color: var(--accent); box-shadow: 0 6px 18px rgba(107,63,160,.12); }
+    .exercise-card.expanded { border-color: var(--accent); box-shadow: 0 6px 18px rgba(20,120,212,.12); }
     .exercise-detail { animation: viewIn .32s var(--ease-out) both; border-top-color: var(--border); }
     .num-input { border-width: 1.5px; border-radius: 12px; min-height: 40px; background: var(--surface2); }
     .ex-ctrl-btn, .set-ctrl-btn { min-height: 40px; border-width: 1.5px; border-radius: 12px; }
@@ -739,12 +742,12 @@
     .photo-flip { border: 1px solid var(--border); }
 
     /* ボトムシート（種目追加・メニュー編集） */
-    .picker-overlay { background: rgba(37,29,56,.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 300; }
+    .picker-overlay { background: rgba(23,38,68,.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 300; }
     .picker-overlay.fresh { animation: fadeIn .25s ease both; }
     .picker-overlay.fresh .picker-sheet { animation: sheetUp .38s var(--ease-out) both; }
     .picker-overlay.leaving { animation: fadeOut .22s ease both; }
     .picker-overlay.leaving .picker-sheet { animation: sheetDown .24s ease-in both; }
-    .picker-sheet { border-top: none; border-radius: 24px 24px 0 0; max-height: 86dvh; box-shadow: 0 -8px 30px rgba(37,29,56,.18); }
+    .picker-sheet { border-top: none; border-radius: 24px 24px 0 0; max-height: 86dvh; box-shadow: 0 -8px 30px rgba(23,38,68,.18); }
     .picker-sheet::before { content: ''; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--border); margin: -4px auto 12px; }
     .picker-add-btn { border-width: 1.5px; }
     .picker-add-btn.added { color: var(--green); border-color: var(--green); background: var(--green-dim); }
@@ -753,7 +756,7 @@
       background: var(--surface); box-shadow: 0 -8px 16px rgba(255,255,255,.9), 0 -1px 0 var(--border); z-index: 2; }
 
     /* ドロワー（ハンバーガーメニュー） */
-    .drawer-ov { position: fixed; inset: 0; background: rgba(37,29,56,.45); z-index: 400; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .drawer-ov { position: fixed; inset: 0; background: rgba(23,38,68,.45); z-index: 400; opacity: 0; pointer-events: none; transition: opacity .3s; }
     .drawer {
       position: fixed; top: 0; bottom: 0; left: 0; width: min(82vw, 320px); background: var(--surface); z-index: 401;
       transform: translateX(-102%); transition: transform .38s var(--ease-out); display: flex; flex-direction: column;
@@ -762,7 +765,7 @@
       overflow-y: auto;
     }
     body.drawer-open .drawer-ov { opacity: 1; pointer-events: auto; }
-    body.drawer-open .drawer { transform: none; visibility: visible; transition: transform .38s var(--ease-out), visibility 0s, box-shadow .38s; box-shadow: 8px 0 30px rgba(37,29,56,.2); }
+    body.drawer-open .drawer { transform: none; visibility: visible; transition: transform .38s var(--ease-out), visibility 0s, box-shadow .38s; box-shadow: 8px 0 30px rgba(23,38,68,.2); }
     .drawer-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
     .drawer-head .brand { flex: 1; }
     .drawer-group { font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: .08em; margin: 14px 10px 6px; }
@@ -778,12 +781,12 @@
     .drawer-foot { margin-top: auto; padding: 16px 10px 0; font-size: 11px; color: var(--text-muted); line-height: 1.6; }
 
     /* モーダル */
-    .modal-ov { position: fixed; inset: 0; z-index: 500; background: rgba(37,29,56,.5); display: flex; align-items: center; justify-content: center;
+    .modal-ov { position: fixed; inset: 0; z-index: 500; background: rgba(23,38,68,.5); display: flex; align-items: center; justify-content: center;
       padding: 20px; animation: fadeIn .2s ease both; }
     .modal-ov.leaving { animation: fadeOut .18s ease both; }
     .modal {
       width: 100%; max-width: 380px; max-height: 84dvh; overflow-y: auto; background: var(--surface); border-radius: 22px;
-      padding: 22px 20px 18px; box-shadow: 0 20px 50px rgba(37,29,56,.3); animation: modalIn .32s var(--ease-spring) both;
+      padding: 22px 20px 18px; box-shadow: 0 20px 50px rgba(23,38,68,.3); animation: modalIn .32s var(--ease-spring) both;
     }
     .modal-ov.leaving .modal { animation: modalOut .18s ease both; }
     .modal-title { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
@@ -810,7 +813,7 @@
     .set-row .fld .num-input, .set-row .fld .select { flex: 1; min-width: 0; width: 100% !important; }
     .set-row .nm small { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
     .set-row .fld { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-dim); }
-    .badge-warn { display: inline-block; font-size: 10px; font-weight: 800; color: var(--danger); background: #fde8ec; padding: 2px 6px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; }
+    .badge-warn { display: inline-block; font-size: 10px; font-weight: 800; color: var(--danger); background: #F8E3DE; padding: 2px 6px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; }
     .badge-ok { display: inline-block; font-size: 10px; font-weight: 800; color: var(--green); background: var(--green-dim); padding: 2px 6px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; }
     .link-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-top: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; cursor: pointer; width: 100%; text-align: left; font: inherit; color: var(--text); }
     .link-card .t { flex: 1; font-size: 13px; font-weight: 800; }
@@ -823,12 +826,12 @@
     .history-session .acc-head { padding: 14px 16px; }
 
     /* 色（プログラム種別） */
-    .dot-fa { background: #6b3fa0; } .dot-fb { background: #2d7fd3; } .dot-b { background: #e8892a; }
-    .dot-pu { background: #c2417a; } .dot-pl { background: #1f8fa8; }
-    .dot-a { background: #9b62d6; } .dot-c { background: #1f9c84; } .dot-p { background: #9d94b2; }
-    .day-fa { background: #ece4f7; color: #6b3fa0; } .day-fb { background: #e2eefb; color: #2d7fd3; } .day-b { background: #fdeedd; color: #c76e14; }
-    .day-pu { background: #fae3ee; color: #b0386d; } .day-pl { background: #dcf1f6; color: #17788e; }
-    .day-a { background: #f1e8fb; color: #8a4fc8; } .day-c { background: #ddf3ee; color: #17806c; } .day-p { background: #efedf4; color: #6d6385; }
+    .dot-fa { background: #1478D4; } .dot-fb { background: #172644; } .dot-b { background: #E0B000; }
+    .dot-pu { background: #9C968B; } .dot-pl { background: #172644; }
+    .dot-a { background: #1478D4; } .dot-c { background: #5DA2E3; } .dot-p { background: #9C968B; }
+    .day-fa { background: #E3EEF9; color: #1478D4; } .day-fb { background: #E1E6EE; color: #172644; } .day-b { background: #FBF1C8; color: #9A7400; }
+    .day-pu { background: #EFEBE4; color: #6E685E; } .day-pl { background: #E1E6EE; color: #172644; }
+    .day-a { background: #E3EEF9; color: #1478D4; } .day-c { background: #EAF3FB; color: #2F7FC4; } .day-p { background: #F1EDE6; color: #5E5A52; }
     .cal-day.today { border-color: var(--accent); color: var(--accent); }
     .cal-day.trained { background: var(--accent-dim); }
     .cal-nav-btn { width: 40px; height: 40px; }
@@ -841,7 +844,7 @@
     .swipe-bg { position: absolute; inset: 0; border-radius: inherit; background: var(--danger); display: flex; justify-content: flex-end;
       opacity: 0; transition: opacity .12s, background-color .15s; }
     .swipe-row.dragging .swipe-bg, .swipe-row.revealed .swipe-bg { opacity: 1; }
-    .swipe-row.armed .swipe-bg { background: #b8283f; }
+    .swipe-row.armed .swipe-bg { background: #C2412D; }
     .swipe-del { border: none; background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 900; width: 88px; cursor: pointer; }
     .swipe-row.leaving { overflow: hidden; opacity: 0; transition: height .2s var(--ease-out), margin .2s var(--ease-out), opacity .2s; }
     .ed-swipe { margin-bottom: 0; border-radius: 0; animation: rise .3s var(--ease-out) both; }
@@ -849,7 +852,7 @@
     .hist-swipe { border-radius: 18px; }
     .swipe-hint { font-size: 10px; color: var(--text-muted); margin: -4px 2px 6px; }
     #edgeBack { position: fixed; left: 0; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; z-index: 450;
-      background: var(--surface); color: var(--accent); box-shadow: 0 4px 14px rgba(37,29,56,.2); display: flex; align-items: center;
+      background: var(--surface); color: var(--accent); box-shadow: 0 4px 14px rgba(23,38,68,.2); display: flex; align-items: center;
       justify-content: center; font-size: 24px; font-weight: 900; line-height: 1; transform: translateX(-56px); pointer-events: none;
       transition: transform .25s var(--ease-out), background-color .15s, color .15s; }
     #edgeBack.ready { background: var(--accent); color: #fff; }
@@ -857,7 +860,7 @@
     /* ── トースト（元に戻す） ── */
     .toast { z-index: 600; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
     .toast.has-act { pointer-events: auto; display: flex; align-items: center; gap: 14px; }
-    .toast-act { border: none; background: none; color: #ffd58a; font: inherit; font-size: 13px; font-weight: 900; padding: 4px 0; cursor: pointer; flex-shrink: 0; }
+    .toast-act { border: none; background: none; color: #F2C500; font: inherit; font-size: 13px; font-weight: 900; padding: 4px 0; cursor: pointer; flex-shrink: 0; }
 
     /* ── セッティングメモ ── */
     .setup-box { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
@@ -946,7 +949,7 @@
     .vs-b:active { transform: scale(.95); }
     .vs-b.cur { background: var(--accent); border-color: var(--accent); color: #fff; }
     .vs-b.prev::after { content: '前回'; position: absolute; top: 3px; right: 5px; font-size: 9px; font-weight: 800; color: var(--orange); }
-    .vs-b.cur.prev::after { color: #ffd58a; }
+    .vs-b.cur.prev::after { color: #F2C500; }
     .vs-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 11px; color: var(--text-dim); font-weight: 800; }
     .vs-chip { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-dim);
       font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -1002,7 +1005,7 @@ html.mo .seg-opt input:checked + span{animation:moPop var(--sp-sw-d) var(--sp-sw
 /* ③ シート：遅延なし・全体が1枚でバネ。閉じる時は行き過ぎなし */
 html.mo .picker-overlay.fresh .picker-sheet{animation:sheetUp var(--sp-open-d) var(--sp-open) both}
 html.mo .picker-overlay.leaving .picker-sheet{animation:sheetDown .26s cubic-bezier(.4,0,1,1) both}
-html.mo .picker-sheet{box-shadow:0 -8px 30px rgba(37,29,56,.18),0 160px 0 0 var(--surface)}
+html.mo .picker-sheet{box-shadow:0 -8px 30px rgba(23,38,68,.18),0 160px 0 0 var(--surface)}
 html.mo .modal{animation:modalIn var(--sp-sw-d) var(--sp-sw) both}
 html.mo .modal-ov.leaving .modal{animation:modalOut .18s ease both}
 
@@ -1010,7 +1013,7 @@ html.mo .modal-ov.leaving .modal{animation:modalOut .18s ease both}
 /* 並べ替えドラッグ：持ち上げ→他の行がバネで場所を空ける */
 html.mo #exerciseList.ord-active .swipe-row:not(.ord-lift){transition:transform var(--sp-open-d) var(--sp-open)}
 html.mo #exerciseList.ord-active .swipe-row .exercise-card{transition:transform var(--sp-sw-d) var(--sp-sw),box-shadow .25s,border-color .3s}
-html.mo #exerciseList.ord-active .swipe-row.ord-lift .exercise-card{transform:scale(1.045) rotate(-.6deg);box-shadow:0 18px 36px rgba(60,30,100,.3)}
+html.mo #exerciseList.ord-active .swipe-row.ord-lift .exercise-card{transform:scale(1.045) rotate(-.6deg);box-shadow:0 18px 36px rgba(23,38,68,.3)}
 /* 最初に並ぶとき：下からバネで */
 @keyframes moRise{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
 html.mo .rise{animation-name:moRise;animation-timing-function:var(--sp-open);animation-duration:calc(var(--sp-open-d) + .15s)}
@@ -1019,23 +1022,234 @@ html.mo .rise{animation-name:moRise;animation-timing-function:var(--sp-open);ani
 html.mo .exercise-card.just-done .exercise-check{animation:moCheck var(--sp-sw-d) var(--sp-sw) both}
 html.mo #ringBar{transition:stroke-dashoffset var(--sp-open-d) var(--sp-open)}
 html.mo .stp-v.bump b{animation:none}
-.mo-ring{position:absolute;inset:-3px;border-radius:50%;border:3px solid #23a77b;pointer-events:none}
+.mo-ring{position:absolute;inset:-3px;border-radius:50%;border:3px solid #1478D4;pointer-events:none}
+</style>
+<style id="v13-theme">
+:root{--paper:#EEEAE2;--surf:#FFFFFF;--surf2:#F6F3EE;--blue:#1478D4;--blue-t:#E3EEF9;--navy:#172644;--ye:#F2C500;--mk:#FFF06A;
+--ink:#191B20;--mut:#5E5A52;--mut2:#9C968B;--line:#DCD6CB;--fill:#F1EDE6;--fill2:#E4DFD5;--onb:#fff;
+--f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--rd:"Montserrat","Zen Kaku Gothic New","Hiragino Sans",sans-serif;--sb:env(safe-area-inset-bottom,0px)}
+body{background:var(--paper);font-family:var(--f);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.header{background:var(--paper);border-bottom:0}
+.header-logo{font-family:var(--rd);font-weight:800;color:var(--navy);letter-spacing:.08em}
+.store-chip{background:var(--navy)}
+.header-date{font-family:var(--rd);background:var(--surf);border:1.5px solid var(--line);color:var(--navy)}
+.tab-track{background:var(--surf);border:2px solid var(--line);border-radius:999px}
+.tab-pill{background:var(--navy);box-shadow:none;border-radius:999px}
+.program-card,.phase-card,.exercise-card,.stat-card,.calendar-card,.recovery-card,.ed-day,.timer-bar,.history-session,.level-card{border:2px solid var(--line);border-radius:22px;box-shadow:none}
+.exercise-card.done{border-color:var(--blue)}
+.btn-finish{border-radius:28px;background:var(--blue);color:#fff;box-shadow:none;font-weight:900;letter-spacing:.1em}
+.btn-finish.all-done{background:var(--navy);box-shadow:none}
+.btn-finish:disabled{background:var(--fill2);color:var(--mut2)}
+.toast{background:var(--navy);border-radius:999px}
+.cal-day.today{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg-opt input:checked+span{background:var(--navy);color:var(--paper);box-shadow:none}
+.modal{border-radius:26px}
+.modal-btn{border-radius:999px;border-width:2px}
+.modal-btn.primary{background:var(--blue);border-color:var(--blue)}
+.ring .num{font-family:var(--rd)}
+.drawer{background:var(--paper)}
+.vs-b.prev::after{color:var(--yellow)}
+</style>
+<style id="v13-home">
+.v13{font-family:var(--f);color:var(--ink)}
+.v13 button{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v13 .ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);flex:none}
+.v13 .ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.v13 .sx{display:flex;align-items:baseline;gap:8px;margin:24px 2px 10px;font:900 16px/1.3 var(--f);letter-spacing:.06em}
+.v13 .sx i{font:800 12px/1 var(--rd);font-style:normal;color:var(--blue);letter-spacing:.04em}
+.v13 .sx em{font:800 13px/1 var(--rd);font-style:normal;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+.v13 .rch{display:flex;align-items:center;gap:12px}
+.v13 .ltr{flex:none;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--navy);display:grid;place-items:center;font:800 17px/1 var(--rd);color:var(--navy)}
+.v13 .rch b{font:900 18px/1.2 var(--f);letter-spacing:.04em}
+.v13 .badge{margin-left:auto;background:var(--ye);color:#191B20;font:900 12px/1 var(--f);padding:6px 10px 5px;border-radius:12px;letter-spacing:.1em;white-space:nowrap}
+.v13 .badge.go{background:var(--blue-t);color:var(--blue)}
+.v13 .focus{margin:14px 0 8px;font:900 17px/1.4 var(--f);letter-spacing:.03em}
+.v13 .rbtns{display:flex;gap:8px;margin-top:auto}
+.v13 .go{height:52px;border-radius:26px;background:var(--blue);color:var(--onb);font:900 16px/1 var(--f);letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 8px 0 22px;flex:1}
+.v13 .go i{width:32px;height:32px;border-radius:50%;border:2px solid currentColor;position:relative;flex:none}
+.v13 .go i::before{content:"";position:absolute;left:8px;top:13px;width:12px;height:2px;background:currentColor}
+.v13 .go i::after{content:"";position:absolute;left:13px;top:10px;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+.v13 .go:disabled{background:var(--fill2);color:var(--mut2)}
+.v13 .ghost{height:52px;padding:0 18px;border-radius:26px;border:2px solid var(--navy);color:var(--navy);font:900 15px/1 var(--f);letter-spacing:.06em;background:var(--surf)}
+.v13 .parts{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}
+.v13 .parts::-webkit-scrollbar{display:none}
+.v13 .part{flex:0 0 104px;height:108px;border-radius:22px;background:var(--surf);border:2px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px;text-align:left}
+.v13 .part .ltr{width:34px;height:34px;font:900 14px/1 var(--f)}
+.v13 .part b{font:900 15px/1.2 var(--f)}
+.v13 .part small{display:block;font:700 12px/1.2 var(--f);color:var(--mut);margin-top:2px}
+.v13 .wide{width:100%;margin-top:10px}
+html:not(.mo) .v13 *,html:not(.mo) .v13 *::before,html:not(.mo) .v13 *::after{transition:none!important;animation:none!important}
+.v13 .hero{position:relative;background:var(--blue);color:#fff;border-radius:26px;padding:16px 18px 16px;min-height:128px;overflow:hidden;display:flex;align-items:flex-end}
+.v13 .hero-t{position:relative;z-index:2;max-width:62%}
+.v13 .hero small{display:block;font:700 12px/1.4 var(--f);letter-spacing:.06em;opacity:.92}
+.v13 .hero h1{margin:6px 0 0;font:900 17px/1.2 var(--f);letter-spacing:.08em}
+.v13 .hero h1 b{display:block;font:900 34px/1.1 var(--f);letter-spacing:.06em;margin-top:2px;white-space:nowrap}
+.v13 .hero .ill{position:absolute;right:-8px;bottom:0;width:58%;max-width:230px;height:auto}
+.v13 .rtabs{display:flex;gap:8px}
+.v13 .rtabs button{position:relative;flex:1;height:48px;border-radius:24px;border:2px solid var(--line);background:var(--surf);font:800 16px/1 var(--rd);display:flex;align-items:center;justify-content:center;gap:6px}
+.v13 .rtabs button small{font:700 11px/1 var(--f);color:var(--mut)}
+.v13 .rtabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.v13 .rtabs button[aria-selected=true] small{color:var(--paper);opacity:.8}
+.v13 .rtabs button i{position:absolute;right:8px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--ye)}
+.v13 .rp{margin-top:10px;background:var(--surf);border:2px solid var(--line);border-radius:24px;padding:14px 16px 14px}
+.v13 .rp.td{border-color:var(--blue)}
+.v13 .rp .focus{margin:10px 0 4px;font-size:16px}
+.v13 .rp.td .focus span{background:linear-gradient(transparent 58%,var(--mk) 58%)}
+.v13 .rp .exs1{margin:0 0 12px;font:700 13px/1.5 var(--f);color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v13 .rp .exs1 b{font-family:var(--rd);color:var(--blue)}
+.v13 .panel{background:var(--surf);border:2px solid var(--line);border-radius:24px;padding:12px 14px 14px}
+.v13 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.v13 .week div{display:flex;flex-direction:column;align-items:center;gap:4px;font:700 11px/1.2 var(--f);color:var(--mut)}
+.v13 .week div b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font:700 16px/1 var(--rd);color:var(--ink)}
+.v13 .week div.td span{color:var(--blue)}
+.v13 .week div.td b{background:var(--blue);color:var(--onb)}
+.v13 .week i{width:7px;height:7px;border-radius:50%;background:transparent}
+.v13 .week i.on{background:var(--blue)}
+.v13 .rings{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--line)}
+.v13 .rings svg{width:116px;height:116px}
+.v13 .rl p{margin:0 0 8px;padding-left:12px;border-left:4px solid var(--c)}
+.v13 .rl small{display:block;font:900 11px/1.2 var(--f);color:var(--mut)}
+.v13 .rl b{font:800 22px/1.1 var(--rd)}
+.v13 .rl b span{font-size:13px;color:var(--mut)}
+.v13 .rl em{display:block;font:700 11px/1.2 var(--f);font-style:normal;color:var(--mut)}
+.v13 .mq{overflow:hidden;white-space:nowrap;padding:22px 0 0;margin:0 -14px;color:var(--blue);font:800 40px/1 var(--rd);letter-spacing:.02em;user-select:none}
+.v13 .mq div{display:inline-block;animation:v13mq 22s linear infinite}
+.v13 .mq span{margin-right:24px}
+.v13 .mq b{font-family:var(--f);font-weight:900;margin-right:24px}
+@keyframes v13mq{to{transform:translateX(-50%)}}
+.v13 .bub2{position:relative;margin:2px 0 14px;background:var(--surf2);border:2px solid var(--navy);border-radius:16px;padding:9px 13px;font:700 14px/1.55 var(--f)}
+.v13 .bub2::after{content:"";position:absolute;left:24px;bottom:-9px;width:14px;height:14px;background:var(--surf2);border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
+.v13 .bub2 b{background:linear-gradient(transparent 60%,var(--mk) 60%)}
+.v13 .ready{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.v13 .rd{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:6px;padding:6px 0;font:700 13px/1.3 var(--f)}
+.v13 .rd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v13 .rd small{font:900 11px/1 var(--f);color:var(--mut)}
+.v13 .rd.full small{color:var(--blue)}
+.v13 .rd div{grid-column:1/-1;height:8px;border-radius:4px;background:var(--fill);margin-top:5px}
+.v13 .rd div i{display:block;height:100%;border-radius:4px;background:var(--ye)}
+.v13 .rd.full div i{background:var(--blue)}
+.v13 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(62px + var(--sb));padding-bottom:var(--sb);background:var(--surf);box-shadow:0 -1.5px 0 var(--line);display:grid;grid-template-columns:1fr 96px 1fr}
+.v13 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:900 11px/1 var(--f);letter-spacing:.08em;color:var(--mut2)}
+.v13 .tb svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v13 .tb[aria-current=page]{color:var(--blue)}
+.v13 .fab{position:relative}
+.v13 .orb{position:absolute;left:50%;top:-26px;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 5px var(--surf)}
+.v13 .orb .spin{position:absolute;inset:0;width:76px;height:76px;fill:var(--onb);animation:v13spin 14s linear infinite}
+.v13 .orb .spin text{font:800 10.5px var(--rd);letter-spacing:.14em}
+.v13 .orb .ic{width:28px;height:28px;fill:var(--onb)}
+@keyframes v13spin{to{transform:rotate(360deg)}}
+@media (min-width:640px){.v13 .tabbar{max-width:640px;margin:0 auto;border-radius:20px 20px 0 0}}
+html:not(.mo) .v13 .mq div,html:not(.mo) .v13 .orb .spin{animation:none}
+@media (prefers-reduced-motion:reduce){.v13 .mq div,.v13 .orb .spin{animation:none}}
+.v13 .hero h1 b{display:inline;margin-left:6px}
+.v13 .rp.td .ltr{background:var(--blue);border-color:var(--blue);color:var(--onb)}
+.v13 .rp .rbtns{margin-top:0}
+.v13 .hero{display:block;min-height:0;margin:0 -14px;border-radius:0 0 32px 32px;padding:0 20px;padding-top:env(safe-area-inset-top)}
+.v13 .hero .htop{display:flex;align-items:center;height:52px;margin:0 -12px}
+.v13 .hero .htop .ib{color:#fff}
+.v13 .hero .htop .tt{flex:1;text-align:center;line-height:1}
+.v13 .hero .htop .tt b{display:block;font:800 17px/1 var(--rd);color:#fff;letter-spacing:.06em}
+.v13 .hero .htop .tt small{display:inline-block;margin-top:4px;background:#fff;color:#172644;font:700 9px/1 var(--f);letter-spacing:.06em;padding:3px 6px 2px;border-radius:4px}
+.v13 .hero-in{position:relative;min-height:316px}
+.v13 .hero-in>small{display:block;font:700 13px/1.3 var(--f);letter-spacing:.08em;opacity:.92;padding-top:4px}
+.v13 .hero-t{position:absolute;right:0;top:34px;max-width:none;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.v13 .hero h1{margin:0;display:contents}
+.v13 .hero h1 span,.v13 .hero h1 b{display:inline-block;margin:0;background:#fff;color:#1478D4;font:900 20px/1.1 var(--f);letter-spacing:.1em;padding:7px 10px 6px;border-radius:4px;white-space:nowrap}
+.v13 .hero h1 b{font-size:30px;padding:8px 12px 7px}
+.v13 .hero .ill{left:-6px;right:auto;bottom:0;width:78%;max-width:300px}
+.v13 #v-today>.week{padding:14px 0 0}
+.v13 .mq{padding:18px 0 4px;font-size:48px}
+.v13 .panel>.rings:first-child{margin-top:0;padding-top:0;border-top:0}
+.v13 .hero{height:33.4vh;height:33.4dvh;min-height:232px;display:flex;flex-direction:column;border-radius:0 0 28px 28px}
+.v13 .hero .htop{flex:none;height:48px}
+.v13 .hero-in{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);column-gap:10px;padding-bottom:14px}
+.v13 .hero-in>small{grid-column:1/-1;padding-top:0}
+.v13 .hero-t{position:static;grid-column:1/-1;display:block;margin-top:6px}
+.v13 .hero h1{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;background:#fff;color:#1478D4;border-radius:6px;padding:6px 12px 5px;white-space:nowrap;overflow:hidden}
+.v13 .hero h1 span,.v13 .hero h1 b{display:inline;background:none;padding:0;border-radius:0;color:inherit;letter-spacing:.08em}
+.v13 .hero h1 span{font:900 15px/1.2 var(--f)}
+.v13 .hero h1 b{font:900 26px/1.15 var(--f);overflow:hidden;text-overflow:ellipsis}
+.v13 .hero .ill{position:static;grid-column:2;grid-row:3;align-self:end;height:100%;width:auto;max-width:48vw;max-height:190px;min-height:0;margin:0 -10px -14px 0}
+@keyframes v13float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes v13ping{0%{opacity:.9;transform:scale(.96)}70%,100%{opacity:0;transform:scale(1.12)}}
+@keyframes v13nudge{0%,60%,100%{transform:translateX(0)}75%{transform:translateX(4px)}}
+.v13 .mq{padding:12px 0 0;font-size:30px}
+.v13 .mq span{margin-right:18px}
+.v13 .mq b{margin-right:18px}
+.v13 .hero-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr)}
+.v13 .hero .ill{grid-column:2;grid-row:2/4;max-width:56vw;max-height:230px;margin:0 -12px -14px 0}
+.v13 .hero h1 b{font-size:28px}
+.v13 .hero-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-bottom:0;justify-items:center}
+.v13 .hero-t{grid-column:1;grid-row:1;margin-top:2px;max-width:100%}
+.v13 .hero h1{padding:8px 16px 7px;gap:10px;border-radius:8px}
+.v13 .hero h1 span{font-size:18px}
+.v13 .hero h1 b{font-size:34px}
+.v13 .hero .ill{grid-column:1;grid-row:2;height:100%;width:auto;max-width:100%;max-height:none;margin:6px 0 0;justify-self:center;align-self:end}
+.v13 .hero{align-items:stretch}
+.v13 .hero .htop,.v13 .hero-in{width:auto;align-self:stretch}
+.v13 .hero-t{margin-top:0}
+.v13 .hero h1{background:rgb(255 255 255/.16);color:#fff;padding:5px 13px 4px;gap:6px;border-radius:999px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
+.v13 .hero h1 span{font-size:12px;opacity:.85;letter-spacing:.08em}
+.v13 .hero h1 b{font-size:16px;letter-spacing:.08em}
+.v13 .hero .ill{margin:6px 0 0}
+.main .v13 .hero{margin:0 -16px}
+.main .v13 .mq,.main .v13 .parts{margin-left:-16px;margin-right:-16px}
+.main .v13 .parts{padding-left:16px;padding-right:16px}
+.v13 .tb.active{color:var(--blue)}
+.v13 .rnote{font:700 12px/1.6 var(--f);color:var(--mut);text-align:center;margin:10px 4px 0}
+.v13 .resume-card{margin-top:14px}
+body[data-view="program"] .header{display:none}
+body[data-view="program"] .main{padding-top:0}
+body[data-view="workout"] .v13-nav{display:none}
+body:not([data-view="workout"]) .main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+</style>
+<style id="v13-analysis">
+.acc-title .v13n{font:800 12px/1 var(--rd);color:var(--blue);margin-right:8px;letter-spacing:.04em}
+.acc-title{font-weight:900}
+.link-card{border:2px solid var(--line);border-radius:22px;box-shadow:none}
+</style>
+<style id="v13-workout">
+.v13dock{display:flex;gap:8px;max-width:640px;margin:0 auto}
+.v13dock .btn-finish{flex:1;width:auto;min-width:0}
+.btn-next{flex:none;min-height:54px;padding:0 22px;border-radius:28px;border:2px solid var(--navy);background:var(--surf);color:var(--navy);font:900 15px/1 var(--f);letter-spacing:.08em;cursor:pointer}
+.btn-next:active{transform:scale(.95)}
+.v13dock:has(.btn-finish.all-done) .btn-next{display:none}
+</style>
+<style id="v13-tools">
+.v13tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.v13tools button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--surf2);font:900 12px/1.2 var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--blue);padding:6px;cursor:pointer}
+.v13tools button:active{transform:scale(.96)}
+.v13tools svg,.v13sheet svg.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v13sh-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.v13sh-title{font:900 16px/1.3 var(--f);color:var(--navy);flex:1}
+.v13sh-sub{font-size:12px;color:var(--text-muted);margin-bottom:12px}
+.v13sheet .alt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin:4px 0 0;padding:0}
+.v13sheet .alt-chip{min-height:58px;justify-content:center}
+.v13sh-empty{padding:14px 0;color:var(--text-muted);font-size:13px}
+.v13sh-more{display:block;width:100%;margin-top:14px;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--surf);color:var(--navy);font:800 13px/1 var(--f);cursor:pointer}
+.v13rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.v13rest button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--surf2);color:var(--blue);font:900 20px/1 var(--rd,var(--f));cursor:pointer}
+.v13rest button:active{transform:scale(.96)}
+</style>
+<style id="v13-homelink">
+.v13home{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v13home:active{opacity:.6}
 </style>
 </head>
 <body>
 
 <div class="header">
   <button class="icon-btn" id="burgerBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()"><span class="burger"><i></i><i></i><i></i></span></button>
-  <div class="brand"><div class="header-logo">GYM LOG</div><span class="store-chip">FIT PLACE24 高田馬場</span></div>
+  <div class="brand v13home" role="button" tabindex="0" aria-label="ホームに戻る" onclick="v13Home()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v13Home()}"><div class="header-logo">GYM LOG</div><span class="store-chip">FIT PLACE24 高田馬場</span></div>
   <div class="header-date" id="headerDate"></div>
 </div>
 
-<div class="tab-nav">
-  <div class="tab-track" id="tabTrack" data-active="program" role="tablist">
-    <span class="tab-pill"></span>
-    <button class="tab-btn active" id="tab-program" role="tab" onclick="showTab('program')">プログラム</button>
-    <button class="tab-btn" id="tab-analysis" role="tab" onclick="showTab('analysis')">分析</button>
-  </div>
+<div class="v13 v13-nav">
+<nav class="tabbar" aria-label="画面の切り替え">
+  <button class="tb active" id="tab-program" onclick="showTab('program')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg>今日</button>
+  <button class="fab" id="fab" onclick="v13Start()" aria-label="今日のメニューをはじめる"><span class="orb"><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="orbp" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><text><textPath href="#orbp">START ・ はじめる ・ START ・ はじめる ・</textPath></text></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0zM9 9.5l3-1.6 3.2 2.3 2.6.6-.4 1.6-3.2-.7-1.6-1.1-1 3.4 2.6 2.5V21h-1.7v-4l-2.7-2.4-1.2 3.6-3.6 1.9-.8-1.5 3-1.6 2-6-1.4.7-1 2.5-1.5-.6z"/></svg></span></button>
+  <button class="tb" id="tab-analysis" onclick="showTab('analysis')"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>分析</button>
+</nav>
 </div>
 
 <div class="drawer-ov" onclick="toggleDrawer(false)"></div>
@@ -1044,7 +1258,7 @@ html.mo .stp-v.bump b{animation:none}
 <div class="main" id="mainContent"></div>
 
 <div class="bottom-bar" id="bottomBar">
-  <button class="btn-finish" id="btnFinish" onclick="finishWorkout()">トレーニング完了</button>
+  <div class="v13dock"><button class="btn-next" id="btnNext" onclick="v13Next()" aria-label="次の種目へ">次へ</button><button class="btn-finish" id="btnFinish" onclick="finishWorkout()">トレーニング完了</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1670,86 +1884,86 @@ function progLabel(pid) {
 function animSVG(type) {
   const W = 160, H = 100;
   const wrap = (inner) => `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
-  const seat = `<rect x="30" y="62" width="34" height="6" rx="2" fill="#cfc6e0"/><rect x="30" y="68" width="6" height="24" rx="2" fill="#cfc6e0"/>`;
-  const bodySeated = `<circle cx="52" cy="30" r="7" fill="#9b7fcc"/><line x1="52" y1="37" x2="50" y2="62" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="62" x2="66" y2="64" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/><line x1="66" y1="64" x2="64" y2="88" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>`;
+  const seat = `<rect x="30" y="62" width="34" height="6" rx="2" fill="#C9D7E6"/><rect x="30" y="68" width="6" height="24" rx="2" fill="#C9D7E6"/>`;
+  const bodySeated = `<circle cx="52" cy="30" r="7" fill="#5DA2E3"/><line x1="52" y1="37" x2="50" y2="62" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="62" x2="66" y2="64" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/><line x1="66" y1="64" x2="64" y2="88" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>`;
   switch(type) {
     case 'pressH': return wrap(`${seat}${bodySeated}
       <g class="anim-part" style="animation-name:pressH">
-        <line x1="54" y1="42" x2="86" y2="42" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <rect x="84" y="30" width="7" height="24" rx="3" fill="#f0a83c"/>
+        <line x1="54" y1="42" x2="86" y2="42" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="84" y="30" width="7" height="24" rx="3" fill="#F2C500"/>
       </g>`);
     case 'pressV': return wrap(`${seat}${bodySeated}
       <g class="anim-part" style="animation-name:pressV">
-        <line x1="52" y1="40" x2="70" y2="24" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <rect x="60" y="14" width="22" height="7" rx="3" fill="#f0a83c"/>
+        <line x1="52" y1="40" x2="70" y2="24" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="60" y="14" width="22" height="7" rx="3" fill="#F2C500"/>
       </g>`);
     case 'pulldown': return wrap(`${seat}${bodySeated}
       <g class="anim-part" style="animation-name:pullDown">
-        <rect x="42" y="8" width="44" height="6" rx="3" fill="#f0a83c"/>
-        <line x1="54" y1="38" x2="64" y2="14" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
+        <rect x="42" y="8" width="44" height="6" rx="3" fill="#F2C500"/>
+        <line x1="54" y1="38" x2="64" y2="14" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
       </g>`);
     case 'row': return wrap(`${seat}${bodySeated}
       <g class="anim-part" style="animation-name:rowPull">
-        <line x1="56" y1="46" x2="92" y2="46" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <rect x="90" y="36" width="7" height="20" rx="3" fill="#f0a83c"/>
+        <line x1="56" y1="46" x2="92" y2="46" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="90" y="36" width="7" height="20" rx="3" fill="#F2C500"/>
       </g>
-      <line x1="100" y1="46" x2="130" y2="46" stroke="#cfc6e0" stroke-width="3" stroke-dasharray="4 3"/>`);
+      <line x1="100" y1="46" x2="130" y2="46" stroke="#C9D7E6" stroke-width="3" stroke-dasharray="4 3"/>`);
     case 'curl': return wrap(`${seat}${bodySeated}
-      <line x1="52" y1="40" x2="62" y2="56" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <line x1="52" y1="40" x2="62" y2="56" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:curlRot;transform-origin:62px 56px">
-        <line x1="62" y1="56" x2="86" y2="58" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="88" cy="58" r="7" fill="#f0a83c"/>
+        <line x1="62" y1="56" x2="86" y2="58" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="88" cy="58" r="7" fill="#F2C500"/>
       </g>`);
     case 'pushdown': return wrap(`${seat}${bodySeated}
-      <line x1="52" y1="40" x2="60" y2="54" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-      <line x1="66" y1="6" x2="66" y2="26" stroke="#cfc6e0" stroke-width="3" stroke-dasharray="4 3"/>
+      <line x1="52" y1="40" x2="60" y2="54" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+      <line x1="66" y1="6" x2="66" y2="26" stroke="#C9D7E6" stroke-width="3" stroke-dasharray="4 3"/>
       <g class="anim-part" style="animation-name:pushRot;transform-origin:60px 54px">
-        <line x1="60" y1="54" x2="86" y2="58" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <rect x="82" y="52" width="12" height="6" rx="3" fill="#f0a83c"/>
+        <line x1="60" y1="54" x2="86" y2="58" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="82" y="52" width="12" height="6" rx="3" fill="#F2C500"/>
       </g>`);
     case 'raise': return wrap(`
-      <circle cx="70" cy="24" r="7" fill="#9b7fcc"/>
-      <line x1="70" y1="31" x2="70" y2="66" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-      <line x1="70" y1="66" x2="62" y2="92" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-      <line x1="70" y1="66" x2="78" y2="92" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="70" cy="24" r="7" fill="#5DA2E3"/>
+      <line x1="70" y1="31" x2="70" y2="66" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+      <line x1="70" y1="66" x2="62" y2="92" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+      <line x1="70" y1="66" x2="78" y2="92" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:raiseRot;transform-origin:70px 38px">
-        <line x1="70" y1="38" x2="70" y2="62" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="70" cy="64" r="6" fill="#f0a83c"/>
+        <line x1="70" y1="38" x2="70" y2="62" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="70" cy="64" r="6" fill="#F2C500"/>
       </g>`);
     case 'legpress': return wrap(`
-      <rect x="14" y="56" width="40" height="8" rx="3" transform="rotate(-18 34 60)" fill="#cfc6e0"/>
-      <circle cx="34" cy="36" r="7" fill="#9b7fcc"/>
-      <line x1="38" y1="42" x2="56" y2="58" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <rect x="14" y="56" width="40" height="8" rx="3" transform="rotate(-18 34 60)" fill="#C9D7E6"/>
+      <circle cx="34" cy="36" r="7" fill="#5DA2E3"/>
+      <line x1="38" y1="42" x2="56" y2="58" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:legPressExt">
-        <line x1="56" y1="58" x2="82" y2="52" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <rect x="84" y="34" width="8" height="34" rx="3" transform="rotate(18 88 50)" fill="#f0a83c"/>
+        <line x1="56" y1="58" x2="82" y2="52" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <rect x="84" y="34" width="8" height="34" rx="3" transform="rotate(18 88 50)" fill="#F2C500"/>
       </g>`);
     case 'legext': return wrap(`${seat}
-      <circle cx="46" cy="26" r="7" fill="#9b7fcc"/><line x1="46" y1="33" x2="46" y2="62" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-      <line x1="46" y1="62" x2="64" y2="64" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="46" cy="26" r="7" fill="#5DA2E3"/><line x1="46" y1="33" x2="46" y2="62" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+      <line x1="46" y1="62" x2="64" y2="64" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:legExtRot;transform-origin:64px 64px">
-        <line x1="64" y1="64" x2="90" y2="66" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="92" cy="66" r="6" fill="#f0a83c"/>
+        <line x1="64" y1="64" x2="90" y2="66" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="92" cy="66" r="6" fill="#F2C500"/>
       </g>`);
     case 'legcurl': return wrap(`${seat}
-      <circle cx="46" cy="26" r="7" fill="#9b7fcc"/><line x1="46" y1="33" x2="46" y2="62" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-      <line x1="46" y1="62" x2="66" y2="62" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="46" cy="26" r="7" fill="#5DA2E3"/><line x1="46" y1="33" x2="46" y2="62" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+      <line x1="46" y1="62" x2="66" y2="62" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:legCurlRot;transform-origin:66px 62px">
-        <line x1="66" y1="62" x2="92" y2="60" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="94" cy="60" r="6" fill="#f0a83c"/>
+        <line x1="66" y1="62" x2="92" y2="60" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="94" cy="60" r="6" fill="#F2C500"/>
       </g>`);
     case 'hipthrust': return wrap(`
-      <rect x="18" y="36" width="8" height="42" rx="2" fill="#cfc6e0"/>
-      <circle cx="34" cy="34" r="7" fill="#9b7fcc"/>
+      <rect x="18" y="36" width="8" height="42" rx="2" fill="#C9D7E6"/>
+      <circle cx="34" cy="34" r="7" fill="#5DA2E3"/>
       <g class="anim-part" style="animation-name:hipUp">
-        <line x1="38" y1="42" x2="66" y2="52" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
-        <rect x="52" y="38" width="24" height="7" rx="3" fill="#f0a83c"/>
+        <line x1="38" y1="42" x2="66" y2="52" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
+        <rect x="52" y="38" width="24" height="7" rx="3" fill="#F2C500"/>
       </g>
-      <line x1="66" y1="52" x2="66" y2="82" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>`);
+      <line x1="66" y1="52" x2="66" y2="82" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>`);
     case 'legsClose': return wrap(`
-      <circle cx="80" cy="20" r="7" fill="#9b7fcc"/><line x1="80" y1="27" x2="80" y2="48" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="20" r="7" fill="#5DA2E3"/><line x1="80" y1="27" x2="80" y2="48" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:legsClose;transform-origin:80px 48px">
-        <line x1="80" y1="48" x2="62" y2="86" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
+        <line x1="80" y1="48" x2="62" y2="86" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
       </g>
       <g class="anim-part" style="animation-name:legsClose;transform-origin:80px 48px;animation-direction:reverse">
       </g>
@@ -1757,37 +1971,37 @@ function animSVG(type) {
       </g>
       <g style="transform-origin:80px 48px;transform:scaleX(-1) translateX(-160px)">
         <g class="anim-part" style="animation-name:legsClose;transform-origin:80px 48px">
-          <line x1="80" y1="48" x2="62" y2="86" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
+          <line x1="80" y1="48" x2="62" y2="86" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
         </g>
       </g>`);
     case 'legsOpen': return wrap(`
-      <circle cx="80" cy="20" r="7" fill="#9b7fcc"/><line x1="80" y1="27" x2="80" y2="48" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="20" r="7" fill="#5DA2E3"/><line x1="80" y1="27" x2="80" y2="48" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:legsOpen;transform-origin:80px 48px">
-        <line x1="80" y1="48" x2="62" y2="86" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
+        <line x1="80" y1="48" x2="62" y2="86" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
       </g>
       <g style="transform-origin:80px 48px;transform:scaleX(-1) translateX(-160px)">
         <g class="anim-part" style="animation-name:legsOpen;transform-origin:80px 48px">
-          <line x1="80" y1="48" x2="62" y2="86" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
+          <line x1="80" y1="48" x2="62" y2="86" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
         </g>
       </g>`);
     case 'torso': return wrap(`
-      <line x1="80" y1="60" x2="80" y2="90" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <line x1="80" y1="60" x2="80" y2="90" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:torsoRot;transform-origin:80px 58px">
-        <circle cx="80" cy="24" r="7" fill="#9b7fcc"/>
-        <line x1="80" y1="31" x2="80" y2="58" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <line x1="62" y1="42" x2="98" y2="42" stroke="#6b3fa0" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="80" cy="24" r="7" fill="#5DA2E3"/>
+        <line x1="80" y1="31" x2="80" y2="58" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <line x1="62" y1="42" x2="98" y2="42" stroke="#1478D4" stroke-width="4" stroke-linecap="round"/>
       </g>`);
     case 'fly': return wrap(`
-      <circle cx="80" cy="24" r="7" fill="#9b7fcc"/>
-      <line x1="80" y1="31" x2="80" y2="66" stroke="#9b7fcc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="80" cy="24" r="7" fill="#5DA2E3"/>
+      <line x1="80" y1="31" x2="80" y2="66" stroke="#5DA2E3" stroke-width="5" stroke-linecap="round"/>
       <g class="anim-part" style="animation-name:flyClose;transform-origin:80px 40px">
-        <line x1="80" y1="40" x2="50" y2="44" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="48" cy="44" r="6" fill="#f0a83c"/>
+        <line x1="80" y1="40" x2="50" y2="44" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="44" r="6" fill="#F2C500"/>
       </g>
       <g style="transform:scaleX(-1) translateX(-160px)">
         <g class="anim-part" style="animation-name:flyClose;transform-origin:80px 40px">
-          <line x1="80" y1="40" x2="50" y2="44" stroke="#6b3fa0" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="48" cy="44" r="6" fill="#f0a83c"/>
+          <line x1="80" y1="40" x2="50" y2="44" stroke="#1478D4" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="48" cy="44" r="6" fill="#F2C500"/>
         </g>
       </g>`);
     default: return wrap(`${seat}${bodySeated}`);
@@ -1880,6 +2094,7 @@ function mount(markup, keep) {
 }
 function setTabState(v) {
   currentView = v;
+  document.body.dataset.view = v;
   const tr = document.getElementById('tabTrack');
   if (tr) tr.dataset.active = (v === 'analysis') ? 'analysis' : (v === 'settings' ? 'none' : 'program');
   document.getElementById('tab-program').classList.toggle('active', v === 'program' || v === 'workout');
@@ -1917,7 +2132,7 @@ function renderDrawer() {
   const item = (label, mark, fn, cur) => `<button class="drawer-item${cur ? ' current' : ''}" style="--i:${n++}" onclick="drawerGo(()=>{${fn}})"><span class="di">${mark}</span>${label}</button>`;
   d.innerHTML = `
     <div class="drawer-head">
-      <div class="brand"><div class="header-logo">GYM LOG</div><span class="store-chip">FIT PLACE24 高田馬場</span></div>
+      <div class="brand v13home" role="button" tabindex="0" aria-label="ホームに戻る" onclick="v13Home()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v13Home()}"><div class="header-logo">GYM LOG</div><span class="store-chip">FIT PLACE24 高田馬場</span></div>
       <button class="icon-btn" aria-label="メニューを閉じる" onclick="toggleDrawer(false)"><span class="burger" style="transform:scale(.9)"><i style="top:6px;transform:rotate(45deg)"></i><i style="opacity:0"></i><i style="top:6px;transform:rotate(-45deg)"></i></span></button>
     </div>
     ${item('プログラム', 'P', "showTab('program')", currentView === 'program' || currentView === 'workout')}
@@ -2023,50 +2238,171 @@ function renderProgramList(keep) {
   document.getElementById('bottomBar').style.display = 'none';
   const nextDay = getNextMainDay();
   const cards = getMainCards();
-  const styleRadio = (v, label) => `<label class="seg-opt"><input type="radio" name="style" value="${v}" ${getStyle() === v ? 'checked' : ''} onchange="setStyle('${v}')"><span>${label}</span></label>`;
-  const slide = ([pid, badge], i) => {
-    const pp = PROGRAMS[pid], list = getSessionExList(pid), today = pid === nextDay;
-    const shown = list.slice(0, 5);
-    const label = pid === LEG_DAY && legsSeparate() ? '脚の日（ローテーション外）' : pp.label;
-    return `<article class="slide rise${today ? ' today' : ''}" style="--i:${i}" aria-label="${esc(label)}">
-      <div class="slide-top"><span class="card-badge" style="margin:0">${badge}</span><span class="slide-label">${label}</span>${today ? '<span class="today-pill">今日</span>' : ''}</div>
-      <div class="slide-title">${pp.name}</div>
-      <ol class="slide-list">${shown.map(e => `<li>${EX_DB[e[0]].name}</li>`).join('')}${list.length > shown.length ? `<li class="more">ほか${list.length - shown.length}種目</li>` : ''}</ol>
-      <div class="slide-actions">
-        <button class="btn-primary" onclick="openProgram('${pid}')">はじめる</button>
-        <button class="btn-ghost" onclick="openMenuEditor('${pid}')">編集</button>
-      </div>
-    </article>`;
-  };
-  const todayIdx = Math.max(0, cards.findIndex(c => c[0] === nextDay));
-  const mini = (pid, i, extra) => {
-    const pp = PROGRAMS[pid];
-    return `<button class="program-card rise${extra || ''}" style="--i:${i};text-align:left" onclick="openProgram('${pid}')">
-      <div class="card-badge">${pp.name.slice(0,1)}</div>
-      <div class="program-card-name">${pp.name}</div>
-      <div class="program-card-count">${pp.exercises.length}種目</div>
-    </button>`;
-  };
+  const sel = Math.max(0, cards.findIndex(c => c[0] === nextDay));
+  v13Sel = sel;
+  const ws = v13WeekStats(nextDay);
   const resume = liveSession && liveDone(liveSession) > 0
     ? `<div class="resume-card rise"><div class="t"><b>${esc(progLabel(liveSession.pid))} の途中</b>${liveDone(liveSession)}種目完了・まだ記録していません</div><button onclick="openProgram('${liveSession.pid}')">続きから</button></div>` : '';
-  mount(`
-    ${resume}
-    <div class="section-label">メインルーティン</div>
-    <div class="seg" role="radiogroup" aria-label="トレーニングスタイル" style="margin-bottom:12px">
-      ${styleRadio('full', '全身 A⇄B')}${styleRadio('pp', '上半身 押⇄引')}${styleRadio('split', '分割 A→B→C')}
+  mount(`<div class="v13" id="v-today">
+  <header class="hero">
+    <div class="htop"><button class="ib" aria-label="メニューを開く" onclick="toggleDrawer()"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="tt v13home" role="button" tabindex="0" aria-label="ホームに戻る" onclick="v13Home()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v13Home()}"><b>GYM LOG</b><small>FIT PLACE24 高田馬場</small></div>
+    <button class="ib" aria-label="設定" onclick="renderSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="16" cy="12" r=".6" fill="currentColor"/></svg></button></div>
+    <div class="hero-in">
+      <div class="hero-t"><h1><span>今日は</span><b>${esc(progLabel(nextDay))}</b></h1></div>
+      <svg class="ill" viewBox="0 0 300 210" aria-hidden="true" fill="none" stroke="#172644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 196h300" stroke-width="3"/>
+ <path d="M18 196v-46h150v46" fill="#fff"/><path d="M18 150h150"/><path d="M40 196v24M146 196v24"/>
+ <rect x="30" y="134" width="126" height="16" rx="8" fill="#BFDDF6"/>
+ <path d="M196 196c-16 0-22-14-22-30 0-24 16-40 40-40s40 16 40 40c0 16-6 30-22 30z" fill="#BFDDF6"/>
+ <path d="M196 132c0-18 8-26 18-26s18 8 18 26" fill="none"/>
+ <path d="M200 170c4-10 22-10 28 0" stroke-width="2.5"/>
+ <g transform="rotate(-18 90 104)"><rect x="40" y="96" width="100" height="10" rx="5" fill="#fff"/><rect x="30" y="80" width="18" height="42" rx="6" fill="#fff"/><rect x="132" y="80" width="18" height="42" rx="6" fill="#fff"/><rect x="18" y="86" width="14" height="30" rx="5" fill="#BFDDF6"/><rect x="148" y="86" width="14" height="30" rx="5" fill="#BFDDF6"/></g>
+ <path d="M262 196v-58c0-6 4-10 10-10h4c6 0 10 4 10 10v58z" fill="#fff"/><path d="M266 128v-10h16v10M262 156h24"/>
+ <g stroke="#fff" stroke-width="3"><path d="M232 66l6-14M248 74l13-6M224 56l-2-14"/></g>
+</svg>
     </div>
-    <div class="carousel" id="mainCar" onscroll="onCarouselScroll(this)" aria-roledescription="カルーセル">
-      ${cards.map(slide).join('')}
+  </header>
+  <div class="week" aria-label="今日の前後7日の記録">${v13Week()}</div>
+  <div class="mq" aria-hidden="true"><div><span>GYM LOG</span><b>高田馬場</b><span>WORKOUT</span><b>記録</b><span>GYM LOG</span><b>高田馬場</b><span>WORKOUT</span><b>記録</b></div></div>
+  ${resume}
+  <h2 class="sx" style="margin-top:14px"><i>（01）</i>メニュー<em>Menu</em></h2>
+  <div class="rtabs" role="tablist" aria-label="ルーティン">${cards.map(([pid, b], i) => `<button role="tab" id="rt-${i}" aria-selected="${i === sel}" aria-controls="rpanel" aria-label="${esc(v13CardLabel(pid))}${pid === nextDay ? '（今日）' : ''}" onclick="v13Pick(${i})">${esc(b)}${pid === nextDay ? '<i aria-hidden="true"></i>' : ''}</button>`).join('')}</div>
+  <div id="rpanel" role="tabpanel">${v13Panel(sel)}</div>
+  ${legsSeparate() ? `<p class="rnote">${getStyle() === 'pp' ? '押す日（PUSH）と引く日（PULL）' : '全身AとB'}を交互に。脚はやりたい日に「脚」から。</p>` : ''}
+  <h2 class="sx"><i>（02）</i>今週のリング<em>Week</em></h2>
+  <section class="panel"><div class="rings">${v13Rings(ws, nextDay)}</div></section>
+  <h2 class="sx"><i>（03）</i>体の準備<em>Body</em></h2>
+  <section class="panel">${v13Ready(ws, nextDay)}</section>
+  <h2 class="sx"><i>（04）</i>部位別プログラム<em>Parts</em></h2>
+  <div class="parts">${PART_PROGRAMS.map(pid => { const pp = PROGRAMS[pid]; return `<button class="part" onclick="openProgram('${pid}')"><span class="ltr" aria-hidden="true">${esc(pp.name.slice(0,1))}</span><span><b>${esc(pp.name)}</b><small>${getSessionExList(pid).length}種目</small></span></button>`; }).join('')}</div>
+  </div>`, keep === true);
+}
+// ── v13 トレーニング中の「次へ」：まだ終わっていない最初の種目を開く ──
+function v13Next() {
+  const k = sessionExList.map(([id]) => currentProgram + '_' + id).find(k => !sessionState[k]?.done);
+  if (!k) { showToast('すべての種目が完了しています'); return; }
+  if (expandedId !== k) toggleCard(k);
+  else { const el = document.getElementById('card-' + k); if (el) el.scrollIntoView({ block: 'start', behavior: REDUCED ? 'auto' : 'smooth' }); }
+}
+// ── v13 トレーニング中の道具（フォーム・混んでたら・休憩）──
+const V13IC = {
+  form: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M12 14l-3 6M12 14l3 6"/></svg>',
+  alt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',
+  rest: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>'
+};
+function v13Sheet(title, sub, body) {
+  mountSheet(`<div class="picker-overlay" onclick="if(event.target===this)closePicker()"><div class="picker-sheet v13sheet">
+    <div class="v13sh-head"><div class="v13sh-title">${title}</div><button class="btn-back" onclick="closePicker()">閉じる</button></div>
+    ${sub ? `<div class="v13sh-sub">${sub}</div>` : ''}${body}</div></div>`);
+}
+function v13FormSheet(exId) {
+  const ex = EX_DB[exId]; if (!ex) return;
+  const visual = (typeof PHOTOS !== 'undefined' && PHOTOS[exId])
+    ? `<div class="photo-flip"><img src="${PHOTOS[exId][0]}" alt=""><img class="flip-top" src="${PHOTOS[exId][1]}" alt=""><div class="flip-caption">開始 ⇄ 終了</div></div>`
+    : `<div class="anim-box">${animSVG(ex.anim)}</div>`;
+  v13Sheet(ex.name, 'フォームの解説', `${visual}
+    <div class="guide-grid">
+      <div class="guide-item guide-prep"><div class="guide-item-label">準備</div><div class="guide-item-text">${ex.guide.prep}</div></div>
+      <div class="guide-item guide-motion"><div class="guide-item-label">動作</div><div class="guide-item-text">${ex.guide.motion}</div></div>
+      <div class="guide-item guide-breath"><div class="guide-item-label">呼吸</div><div class="guide-item-text">${ex.guide.breath}</div></div>
     </div>
-    <div class="chips" data-for="mainCar" role="tablist" aria-label="メニューを選ぶ">
-      ${cards.map(([pid, b], i) => `<button class="chip${pid === nextDay ? ' is-today' : ''}" role="tab" onclick="carouselGo('mainCar', ${i}, true)">${b}</button>`).join('')}
-    </div>
-    ${legsSeparate() ? `<div style="font-size:11px;color:var(--text-muted);line-height:1.6;margin:10px 4px 0;text-align:center">${getStyle() === 'pp' ? '押す日（PUSH）と引く日（PULL）' : '全身AとB'}を交互に。脚はやりたい日に「脚」から。</div>` : ''}
-
-    <div class="section-label">部位別プログラム</div>
-    <div class="carousel mini-carousel">${PART_PROGRAMS.map((pid, i) => mini(pid, i)).join('')}</div>
-  `, keep === true);
-  requestAnimationFrame(() => carouselGo('mainCar', todayIdx, false));
+    ${ex.video ? `<a class="video-link" href="${ex.video}" target="_blank" rel="noopener">▶ フォーム解説動画を見る</a>` : ''}`);
+}
+function v13AltSheet(key) {
+  const s = sessionState[key]; if (!s) return;
+  const exId = s.exId;
+  if (s.done) { showToast('完了した種目は入れ替えできません'); return; }
+  const inList = new Set(sessionExList.map(e => e[0]).concat(sessionExList.map(e => e[5]).filter(Boolean)));
+  const alts = altsFor(exId, inList);
+  const list = alts.length
+    ? `<div class="alt-list">${alts.map(id => `<button class="alt-chip${isRec(id) ? ' rec' : ''}" onclick="closePicker();swapToday('${key}','${id}')"><span class="eq">${equipOf(id)}${isRec(id) ? '・おすすめ' : ''}</span>${EX_DB[id].name}</button>`).join('')}</div>`
+    : `<div class="v13sh-empty">同じ部位の代わりが見つかりませんでした</div>`;
+  v13Sheet('混んでいたら代わりに', `「${EX_DB[exId].name}」を今日だけ入れ替え。メニューはそのまま`, `${list}
+    <button class="v13sh-more" onclick="openPicker('replace','${exId}')">ほかの種目から選ぶ</button>`);
+}
+function v13RestSheet() {
+  const opts = [[60, '60秒'], [90, '90秒'], [120, '2分'], [180, '3分']];
+  v13Sheet('休憩タイマー', '押すとすぐにカウントが始まります', `<div class="v13rest">${opts.map(([sec, l]) => `<button onclick="closePicker();startTimer(${sec})">${l}</button>`).join('')}</div>
+    ${timerInterval ? `<button class="v13sh-more" onclick="closePicker();stopTimer()">タイマーを止める</button>` : ''}`);
+}
+// ── v13 ロゴでホームへ。トレーニング中なら途中の分は取っておき、ホームの「続きから」で戻れる ──
+function v13Home() {
+  if (document.body.classList.contains('drawer-open')) toggleDrawer(false);
+  if (document.querySelector('#pickerModal .picker-overlay')) closePicker();
+  renderProgramList();
+}
+// ── v13 ホームの部品 ──
+let v13Sel = 0;
+function v13Start() { openProgram(liveSession ? liveSession.pid : getNextMainDay()); }
+function v13CardLabel(pid) { return pid === LEG_DAY && legsSeparate() ? '脚の日（ローテーション外）' : PROGRAMS[pid].label; }
+function v13Pick(i) {
+  v13Sel = i;
+  document.querySelectorAll('#v-today .rtabs [role=tab]').forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  const p = document.getElementById('rpanel'); if (p) p.innerHTML = v13Panel(i);
+}
+function v13Panel(i) {
+  const cards = getMainCards(), c = cards[i] || cards[0], pid = c[0], pp = PROGRAMS[pid];
+  const td = pid === getNextMainDay(), act = liveSession && liveSession.pid === pid && liveDone(liveSession) > 0;
+  const list = getSessionExList(pid);
+  return `<div class="rp ${td ? 'td' : ''}"><div class="rch"><span class="ltr" aria-hidden="true">${esc(c[1])}</span><b>${esc(v13CardLabel(pid))}</b>${act ? '<span class="badge">記録中</span>' : td ? '<span class="badge">今日</span>' : ''}</div>
+    <p class="focus"><span>${esc(pp.name)}</span></p>
+    <p class="exs1"><b>${list.length}種目</b>　${list.map(e => esc(EX_DB[e[0]].name)).join('、')}</p>
+    <div class="rbtns"><button class="go" onclick="openProgram('${pid}')">${act ? 'つづける' : 'はじめる'}<i></i></button><button class="ghost" onclick="openMenuEditor('${pid}')">編集</button></div></div>`;
+}
+function v13Key(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function v13Week() {
+  const map = {}; getHistory().forEach(r => { map[r.date] = 1; });
+  const t = new Date();
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i - 3), td = i === 3, on = map[v13Key(d)];
+    return `<div class="${td ? 'td' : ''}" aria-label="${d.getMonth()+1}月${d.getDate()}日${td ? '（今日）' : ''}${on ? ' 記録あり' : ''}"><span>${'日月火水木金土'[d.getDay()]}</span><b>${d.getDate()}</b><i class="${on ? 'on' : ''}"></i></div>`;
+  }).join('');
+}
+// 筋肉ごとの回復（分析画面の「筋肉の回復状況」と同じ計算）
+function v13Recovery(h) {
+  const now = new Date(), last = {};
+  h.forEach(rec => rec.exercises.forEach(ex => {
+    const def = ex.exId ? EX_DB[ex.exId] : Object.values(EX_DB).find(e => e.name === ex.name);
+    if (!def) return;
+    (def.muscles || []).forEach(m => { if (!last[m] || rec.date > last[m]) last[m] = rec.date; });
+  }));
+  return Object.entries(MUSCLES).map(([id, m]) => {
+    let p = 1, left = 0;
+    if (last[id]) {
+      const hrs = (now - new Date(last[id] + 'T20:00:00')) / 3600000;
+      p = Math.min(1, Math.max(0, hrs / m.hours)); left = Math.max(0, Math.ceil(m.hours - hrs));
+    }
+    return { id, n: m.name, p, left };
+  });
+}
+function v13WeekStats(nextDay) {
+  const h = getHistory(), t = new Date();
+  const from = v13Key(new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6)), to = v13Key(t);
+  const wk = h.filter(r => r.date >= from && r.date <= to);
+  const days = new Set(wk.map(r => r.date)).size;
+  let sets = 0, kg = 0;
+  wk.forEach(r => r.exercises.forEach(ex => {
+    sets += ex.sets || (ex.weights || []).length;
+    (ex.weights || []).forEach((w, i) => { kg += (+w || 0) * (+(ex.reps || [])[i] || 0); });
+  }));
+  const need = new Set(getSessionExList(nextDay).flatMap(e => (EX_DB[e[0]] && EX_DB[e[0]].muscles) || []));
+  const rc = v13Recovery(h), use = rc.filter(r => need.has(r.id));
+  const rp = use.length ? use.reduce((a, r) => a + r.p, 0) / use.length : 1;
+  return { days, sets, kg: Math.round(kg), rc, use, rp };
+}
+function v13Rings(ws, nextDay) {
+  const GD = 4, GS = 60, nm = esc(progLabel(nextDay));
+  const v = [[ws.days / GD, 'var(--blue)', 52], [ws.sets / GS, 'var(--navy)', 38], [ws.rp, 'var(--ye)', 24]];
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="この7日で通った日${ws.days}日、${ws.sets}セット、${nm}で使う部位の回復${Math.round(ws.rp*100)}パーセント">${v.map(([p, c, r]) => { const C = 2 * Math.PI * r, q = Math.min(1, Math.max(0, p)); return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-opacity=".2" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-q)).toFixed(2)}" style="${q ? '' : 'opacity:0'}"/>`; }).join('')}</svg>
+  <div class="rl"><p style="--c:var(--blue)"><small>通った日・7日間</small><b>${ws.days}<span>/${GD}日</span></b></p>
+  <p style="--c:var(--navy)"><small>セット数</small><b>${ws.sets}<span>/${GS}</span></b><em>総重量 ${ws.kg.toLocaleString()}kg</em></p>
+  <p style="--c:var(--ye)"><small>回復度</small><b>${Math.round(ws.rp*100)}<span>%</span></b><em>${nm}で使う部位</em></p></div>`;
+}
+function v13Ready(ws, nextDay) {
+  const nm = esc(progLabel(nextDay)), tired = ws.use.filter(r => r.p < 1);
+  const sum = tired.length ? `${nm}で使う部位のうち、<b>${tired.map(t => esc(t.n)).join('・')}</b>はまだ回復途中です。` : `${nm}で使う部位は<b>すべて回復済み</b>。思い切りいけます。`;
+  return `<p class="bub2">${sum}</p><div class="ready">${ws.rc.map(r => `<div class="rd ${r.p >= 1 ? 'full' : ''}"><span>${esc(r.n)}</span><small>${r.p >= 1 ? '回復済' : 'あと' + r.left + 'h'}</small><div aria-hidden="true"><i style="width:${(r.p*100).toFixed(1)}%"></i></div></div>`).join('')}</div>`;
 }
 
 // ═══════════════════════════════════════════════
@@ -2491,27 +2827,17 @@ function renderExerciseCard([exId, defSets, defReps, defW, custom, origId], i) {
     const prevLine = lastRec
       ? `<div class="sets-prev">前回（${+lastRec.date.slice(5, 7)}/${+lastRec.date.slice(8)}）　<b>${lastRec.e.weights.map((w, k) => `${wLabel(exId, w).replace('kg', '')}×${Array.isArray(lastRec.e.reps) ? lastRec.e.reps[k] : lastRec.e.reps}`).join('　')}</b></div>`
       : `<div class="sets-prev">${s.converted ? 'この店舗ではまだ記録がありません。重さは目安です' : ''}</div>`;
-    const formOpen = (() => { try { return localStorage.getItem('gymlog_form_open') === '1'; } catch (e) { return false; } })();
     detail = `<div class="exercise-detail">
       ${swapNote}
       ${prevLine}
       <div id="sets-${key}">${setsInner(key)}</div>
       <button class="btn-done" onclick="markDone('${key}')">${isDone ? '完了済み' : 'この種目を完了'}</button>
       ${isDone ? `<button class="btn-undone" onclick="markUndone('${key}')">取り消し</button>` : ''}
-      ${setupHtml}${altHtml}
-      <div class="acc-wrap form-acc${formOpen ? ' open' : ''}">
-        <button class="acc-head" aria-expanded="${formOpen}" onclick="toggleAcc(this);try{localStorage.setItem('gymlog_form_open',this.closest('.acc-wrap').classList.contains('open')?'1':'0')}catch(e){}">
-          <span class="acc-title">フォームの解説</span><span class="acc-sub">写真・手順・動画</span>${chev()}
-        </button>
-        <div class="acc"><div class="acc-inner">
-          ${visual}
-          <div class="guide-grid">
-            <div class="guide-item guide-prep"><div class="guide-item-label">準備</div><div class="guide-item-text">${ex.guide.prep}</div></div>
-            <div class="guide-item guide-motion"><div class="guide-item-label">動作</div><div class="guide-item-text">${ex.guide.motion}</div></div>
-            <div class="guide-item guide-breath"><div class="guide-item-label">呼吸</div><div class="guide-item-text">${ex.guide.breath}</div></div>
-          </div>
-          <a class="video-link" href="${ex.video}" target="_blank" rel="noopener">▶ フォーム解説動画を見る</a>
-        </div></div>
+      ${setupHtml}
+      <div class="v13tools">
+        <button onclick="v13FormSheet('${exId}')">${V13IC.form}フォーム</button>
+        <button onclick="v13AltSheet('${key}')">${V13IC.alt}混んでたら</button>
+        <button onclick="v13RestSheet()">${V13IC.rest}休憩</button>
       </div>
       <div class="ex-ctrl-row">
         <button class="ex-ctrl-btn" onclick="openPicker('replace','${exId}')">⇄入替</button>
@@ -3550,20 +3876,19 @@ function initStatCar() {
 function renderAnalysis(keep) {
   setTabState('analysis');
   const h = getHistory();
-  let html = `
-    ${renderTopStats(h)}
-
-    ${acc('部位ごとのセット数', '週間', `<div id="wkBox">${renderWeeklySets(h)}</div>`, true)}
-    ${acc('カレンダー', `<span id="calSub">${calYear}年${calMonth+1}月</span>`, `<div id="calBox">${renderCalendar(h)}</div>`, true)}
-    ${acc('筋肉の回復状況', '目安', renderRecovery(h), true)}
-
-    <div class="history-filter">
-      <div class="section-label">履歴<span style="font-weight:600;letter-spacing:0;color:var(--text-muted);margin-left:6px">左にスワイプで削除</span></div>
+  const n = k => `<span class="v13n">0${k}</span>`;
+  const histInner = `<div class="history-filter" style="margin-top:0">
       <select class="select" aria-label="履歴の絞り込み" onchange="histFilter=this.value;document.getElementById('histList').innerHTML=renderHistoryList(getHistory())">
         ${histOptions(h).map(([v, l]) => `<option value="${v}" ${histFilter === v ? 'selected' : ''}>${l}</option>`).join('')}
       </select>
     </div>
-    <div id="histList">${renderHistoryList(h)}</div>
+    <div id="histList">${renderHistoryList(h)}</div>`;
+  let html = `
+    ${acc(n(1) + 'カレンダー', `<span id="calSub">${calYear}年${calMonth+1}月</span>`, `<div id="calBox">${renderCalendar(h)}</div>`, true)}
+    ${acc(n(2) + '今月のまとめ', '通った日・ハイライト・種目ベスト', renderTopStats(h), false)}
+    ${acc(n(3) + '部位ごとのセット数', '週間', `<div id="wkBox">${renderWeeklySets(h)}</div>`, false)}
+    ${acc(n(4) + '筋肉の回復状況', '目安', renderRecovery(h), false)}
+    ${acc(n(5) + '履歴', '左にスワイプで削除', histInner, false)}
 
     <button class="link-card" onclick="renderSettings()">
       <span class="t">設定<small>トレーニングスタイル・重量の刻み・バックアップ</small></span><span class="arr">›</span>
@@ -4060,7 +4385,7 @@ window.MO=(function(){
         }
       }
       if(k===lifted&&card){
-        card.animate([{transform:'scale(1.045) rotate(-.6deg)',boxShadow:'0 18px 36px rgba(60,30,100,.3)'},{transform:'none',boxShadow:'0 0 0 rgba(60,30,100,0)'}],
+        card.animate([{transform:'scale(1.045) rotate(-.6deg)',boxShadow:'0 18px 36px rgba(23,38,68,.3)'},{transform:'none',boxShadow:'0 0 0 rgba(23,38,68,0)'}],
           {duration:D.sw*1000,easing:E.sw});
       }
     });
