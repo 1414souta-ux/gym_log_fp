@@ -1746,6 +1746,25 @@ const PROGRAMS = {
   strength: { id:'strength', label:'レベル別', name:'ストレングス（上級）', icon:'👑', lvl:3, color:'p', warmup:WARMUP_LEG, cooldown:COOL_LEG,
     exercises:[ ['squat',4,6,50], ['bench_press',4,6,50], ['deadlift',3,5,60], ['ohp',3,8,30], ['bent_row',3,8,40], ['pull_up',3,8,0] ] },
 };
+// メニューの名前（設定で変更可）。記録は programId で持つので、名前を変えても過去の記録はそのまま
+const PROG_DEFAULT_NAMES = {};
+Object.keys(PROGRAMS).forEach(k => { PROG_DEFAULT_NAMES[k] = PROGRAMS[k].name; });
+function cleanProgName(v) { return String(v || '').replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+function applyProgNames() {
+  let m = {}; try { m = JSON.parse(localStorage.getItem('gymlog_prognames') || '{}') || {}; } catch (e) { m = {}; }
+  Object.keys(PROGRAMS).forEach(k => { const v = cleanProgName(m[k]); PROGRAMS[k].name = v || PROG_DEFAULT_NAMES[k]; });
+}
+applyProgNames();
+function setProgName(pid, raw) {
+  if (!PROGRAMS[pid]) return;
+  const v = cleanProgName(raw), m = getMem('gymlog_prognames');
+  if (!v || v === PROG_DEFAULT_NAMES[pid]) delete m[pid]; else m[pid] = v;
+  saveMem('gymlog_prognames', m);
+  applyProgNames();
+  showToast(v ? '名前を「' + PROGRAMS[pid].name + '」にしました' : '名前を元に戻しました');
+  if (currentView === 'settings') renderSettings('names', true);
+}
+function resetProgName(pid) { setProgName(pid, ''); }
 const ROTATIONS = { full: ['fullA','fullB'], pp: ['upPush','upPull'], split: ['dayA','dayB','dayC'] };
 const STYLE_NAMES = { full: '全身法', pp: '上半身分割 Push⇄Pull', split: '分割法' };
 const LEG_DAY = 'dayB';  // 全身法では脚は別メニュー（分割のDay Bをそのまま使う）
@@ -3367,6 +3386,7 @@ function exportData() {
     baselvl: localStorage.getItem('gymlog_baselvl'),
     style: localStorage.getItem('gymlog_style'),
     setup: getMem('gymlog_setup'),
+    progNames: getMem('gymlog_prognames'),
     histDeleted: (() => { try { return JSON.parse(localStorage.getItem('gymlog_hist_deleted') || '[]'); } catch { return []; } })(),
   });
   const manual = () => openModal({ title: 'バックアップ', body: `自動でコピーできなかったので、下の文字を全部選択してコピーし、メモ帳などに保存してください。<textarea readonly onfocus="this.select()">${esc(data)}</textarea>` });
@@ -3395,6 +3415,7 @@ function doImport(raw) {
     if (d.incs) saveMem('gymlog_incs', d.incs);
     if (d.style) localStorage.setItem('gymlog_style', d.style);
     if (d.setup) saveMem('gymlog_setup', d.setup);
+    if (d.progNames && typeof d.progNames === 'object') { saveMem('gymlog_prognames', d.progNames); applyProgNames(); }
     if (Array.isArray(d.histDeleted)) localStorage.setItem('gymlog_hist_deleted', JSON.stringify(d.histDeleted));
     if (d.baselvl !== undefined && d.baselvl !== null) localStorage.setItem('gymlog_baselvl', String(d.baselvl));
     // 旧形式（programId_exId ごと）の重量記憶は、種目単位に直す
@@ -3547,6 +3568,13 @@ function renderSettings(focus, keep) {
       <div class="seg" role="radiogroup" aria-label="トレーニングスタイル">
         ${styleRadio('full', '全身法', 'A⇄B・脚は別')}${styleRadio('pp', '上半身分割', '押⇄引・脚は別')}${styleRadio('split', '分割法', 'A→B→C')}
       </div>`, focus !== 'data')}
+
+    ${acc('メニューの名前', STYLE_NAMES[getStyle()], `
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.7;margin-bottom:4px">ホームやトレーニング画面に出る名前を変えられます。空にすると元の名前に戻ります。種目の入れ替えは各メニューの「編集」からできます。過去の記録はそのときの名前のまま残ります。</div>
+      ${getMainCards().map(([pid, b]) => { const pp = PROGRAMS[pid], custom = pp.name !== PROG_DEFAULT_NAMES[pid];
+        return `<div class="set-row"><div class="nm">${esc(b)}｜${esc(pid === LEG_DAY && legsSeparate() ? '脚の日' : pp.label)}<small>元の名前：${esc(PROG_DEFAULT_NAMES[pid])}</small></div>
+        <div style="display:flex;gap:8px;grid-column:1/-1;margin-top:6px"><input class="setup-input" type="text" enterkeyhint="done" maxlength="20" aria-label="${esc(b)}の名前" value="${esc(pp.name)}" placeholder="${esc(PROG_DEFAULT_NAMES[pid])}" onchange="setProgName('${pid}', this.value)" onkeydown="if(event.key==='Enter')this.blur()">${custom ? `<button class="btn-ghost" style="flex:0 0 auto;min-height:40px;padding:0 12px" onclick="resetProgName('${pid}')">戻す</button>` : ''}</div></div>`; }).join('')}
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.7;margin-top:6px">ほかのスタイルの名前は、上のトレーニングスタイルを切り替えると出てきます。</div>`, focus === 'names')}
 
     ${acc('トレーニング経験', LEVELS[getBaseLvl()].name, `
       <div style="font-size:12px;color:var(--text-dim);line-height:1.7;margin-bottom:10px">初期表示される重量の目安が変わります。実際に扱える重量に近いものを選んでください。</div>
